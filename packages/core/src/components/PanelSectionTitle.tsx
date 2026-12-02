@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import './PanelSectionTitle.css';
 
-export type PanelSectionTitleSize = 'XS' | 'S' | 'M';
+export type PanelSectionTitleSize = 'XXS' | 'XS' | 'S' | 'M';
 
 export interface PanelSectionTitleProps {
   /**
@@ -43,6 +43,7 @@ const labelClasses: Record<PanelSectionTitleSize, string> = {
   M: 'label-medium-s',
   S: 'label-medium-xs',
   XS: 'legend-medium-s',
+  XXS: 'legend-medium-xs',
 };
 
 export function PanelSectionTitle({

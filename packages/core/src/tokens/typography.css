@@ -295,6 +295,35 @@
   line-height: normal;
 }
 
+/* Legends - Extra small */
+.legend-bold-xs {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.legend-medium-xs {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.legend-regular-xs {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.legend-light-xs {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  line-height: normal;
+}
+
 /* System (Monospace) */
 .system-l {
   font-family: 'Roboto Mono', monospace;

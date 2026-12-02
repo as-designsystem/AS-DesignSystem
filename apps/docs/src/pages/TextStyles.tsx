@@ -86,6 +86,10 @@ const sections: { title: string; styles: TextStyleDef[] }[] = [
       { className: 'legend-medium-s', label: 'Legend Medium S', fontSize: '10', lineHeight: 'normal', fontWeight: '500' },
       { className: 'legend-regular-s', label: 'Legend Regular S', fontSize: '10', lineHeight: 'normal', fontWeight: '400' },
       { className: 'legend-light-s', label: 'Legend Light S', fontSize: '10', lineHeight: 'normal', fontWeight: '300' },
+      { className: 'legend-bold-xs', label: 'Legend Bold XS', fontSize: '9', lineHeight: 'normal', fontWeight: '700' },
+      { className: 'legend-medium-xs', label: 'Legend Medium XS', fontSize: '9', lineHeight: 'normal', fontWeight: '500' },
+      { className: 'legend-regular-xs', label: 'Legend Regular XS', fontSize: '9', lineHeight: 'normal', fontWeight: '400' },
+      { className: 'legend-light-xs', label: 'Legend Light XS', fontSize: '9', lineHeight: 'normal', fontWeight: '300' },
     ],
   },
   {

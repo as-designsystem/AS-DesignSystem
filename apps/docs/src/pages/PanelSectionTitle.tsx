@@ -24,7 +24,8 @@ export default function PanelSectionTitlePage() {
 
 <PanelSectionTitle label="Size M" size="M" />
 <PanelSectionTitle label="Size S" size="S" />
-<PanelSectionTitle label="Size XS" size="XS" />`;
+<PanelSectionTitle label="Size XS" size="XS" />
+<PanelSectionTitle label="Size XXS" size="XXS" />`;
 
   const actionsCode = `import { PanelSectionTitle } from '@/design-system/components/PanelSectionTitle';
 import { Button } from '@/design-system/components/Button';
@@ -156,6 +157,9 @@ import { Button } from '@/design-system/components/Button';
                   <div className="panel-section-title-demo-item">
                     <PanelSectionTitle label="Size XS (10px)" size="XS" />
                   </div>
+                  <div className="panel-section-title-demo-item">
+                    <PanelSectionTitle label="Size XXS (9px)" size="XXS" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -255,9 +259,9 @@ import { Button } from '@/design-system/components/Button';
                 </tr>
                 <tr>
                   <td><code>size</code></td>
-                  <td><code>'XS' | 'S' | 'M'</code></td>
+                  <td><code>'XXS' | 'XS' | 'S' | 'M'</code></td>
                   <td><code>'S'</code></td>
-                  <td>Title size (M: 14px, S: 12px, XS: 10px)</td>
+                  <td>Title size (M: 14px, S: 12px, XS: 10px, XXS: 9px)</td>
                 </tr>
                 <tr>
                   <td><code>actions</code></td>
