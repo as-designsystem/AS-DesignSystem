@@ -636,20 +636,6 @@ function Example() {
                     size="S"
                   />
                 </div>
-                <div className="button-group-example-row">
-                  <span className="example-label">Primary, Tinted:</span>
-                  <ButtonGroup
-                    tone="Primary"
-                    selectedVariant="Tinted"
-                    options={[
-                      { value: 'viewer', label: 'Viewer' },
-                      { value: 'editor', label: 'Editor' },
-                    ]}
-                    value={toneValue}
-                    onChange={setToneValue}
-                    size="S"
-                  />
-                </div>
               </div>
             </div>
           </section>
