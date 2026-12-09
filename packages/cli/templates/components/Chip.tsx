@@ -46,7 +46,7 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
   /**
    * Click handler for the chip (Selectable type)
    */
-  onClick?: () => void;
+  onClick?: (event?: React.MouseEvent<HTMLDivElement>) => void;
   /**
    * Click handler for the remove button (Removable type)
    */
@@ -80,7 +80,7 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
  * <Chip label="Item" type="Removable" onRemove={(e) => {}} />
  * ```
  */
-export function Chip({
+export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip({
   label,
   ariaLabel,
   size = 'M',
@@ -94,7 +94,7 @@ export function Chip({
   activeVariant = 'Default',
   className = '',
   ...rest
-}: ChipProps) {
+}, ref) {
   const iconSizes: Record<ChipSize, number> = {
     XS: 12,
     S: 16,
@@ -146,9 +146,9 @@ export function Chip({
       ? 'var(--text-main, #14171d)'
       : 'var(--primary-default, #063b9e)';
 
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (disabled || type === 'ReadOnly') return;
-    onClick?.();
+    onClick?.(e);
   };
 
   const handleRemove = (e: React.MouseEvent) => {
@@ -161,7 +161,8 @@ export function Chip({
     if (disabled || type === 'ReadOnly') return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      onClick?.();
+      // A real click, so a wrapping trigger (a Dropdown, say) sees the event too
+      (e.currentTarget as HTMLElement).click();
     }
   };
 
@@ -170,6 +171,7 @@ export function Chip({
   return (
     <div
       {...rest}
+      ref={ref}
       className={chipClasses}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -198,6 +200,6 @@ export function Chip({
       )}
     </div>
   );
-}
+});
 
 export default Chip;

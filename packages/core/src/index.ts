@@ -8,8 +8,8 @@ export { ButtonGroup, type ButtonGroupProps, type ButtonGroupOption, type Button
 export { IconButton, type IconButtonProps, type IconButtonSize, type IconButtonState, type IconButtonVariant } from './components/IconButton';
 export { Tab, type TabProps, type TabSize, type TabStatus, type TabState, type TabVariant } from './components/Tab';
 export { ToolIcons, type ToolIconsProps, type ToolName, type ToolIconMode } from './components/ToolIcons';
-export { Select, type SelectProps, type SelectSize, type SelectState, type SelectOption } from './components/Select';
-export { Combobox, type ComboboxProps, type ComboboxSize, type ComboboxState, type ComboboxOption } from './components/Combobox';
+export { Select, type SelectProps, type SelectSize, type SelectVariant, type SelectState, type SelectOption } from './components/Select';
+export { Combobox, type ComboboxProps, type ComboboxSize, type ComboboxVariant, type ComboboxState, type ComboboxOption } from './components/Combobox';
 export { MultiSelect, type MultiSelectProps, type MultiSelectSize, type MultiSelectState, type MultiSelectOption, type MultiSelectGroup } from './components/MultiSelect';
 export { Checkbox, type CheckboxProps, type CheckboxSize, type CheckboxState, type CheckboxStatus } from './components/Checkbox';
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleState } from './components/Toggle';
@@ -64,6 +64,25 @@ export {
   type DropdownMenuSubTriggerProps,
   type DropdownMenuSubContentProps,
 } from './components/DropdownMenu';
+export {
+  Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownSearch,
+  DropdownList,
+  DropdownItem,
+  DropdownLabel,
+  DropdownSeparator,
+  DropdownClose,
+  type DropdownProps,
+  type DropdownSize,
+  type DropdownTriggerProps,
+  type DropdownContentProps,
+  type DropdownSearchProps,
+  type DropdownListProps,
+  type DropdownItemProps,
+  type DropdownLabelProps,
+} from './components/Dropdown';
 
 // Composites
 export { Modal, type ModalProps } from './composites/Modal';

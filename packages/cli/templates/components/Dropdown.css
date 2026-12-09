@@ -1,0 +1,211 @@
+/**
+ * Dropdown Component Styles
+ * A panel you compose: optional search, rows with an optional checkbox, icon,
+ * second line and right slot, section labels and separators.
+ */
+
+/* ============================================================================
+   CONTENT (the panel)
+   ============================================================================ */
+
+.dropdown-content {
+  display: flex;
+  flex-direction: column;
+  min-width: var(--radix-popover-trigger-width, 160px);
+  background-color: var(--background-main, #ffffff);
+  border-radius: var(--radius-xs, 3px);
+  box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.24);
+  padding: 4px 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: dropdown-fade-in 0.15s ease;
+}
+
+.dropdown-content:focus {
+  outline: none;
+}
+
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================================
+   SEARCH
+   ============================================================================ */
+
+.dropdown-search {
+  flex-shrink: 0;
+  padding: 4px 8px 8px;
+}
+
+.dropdown-search__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs, 3px);
+  background-color: var(--background-main, #ffffff);
+  box-shadow: inset 0 0 0 1px var(--border-default, #919cb0);
+  box-sizing: border-box;
+}
+
+.dropdown-search__field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--primary-default, #063b9e);
+}
+
+.dropdown-search__field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-main, #14171d);
+  outline: none;
+  padding: 0;
+}
+
+.dropdown-search__field input::placeholder {
+  color: var(--text-secondary, #63728a);
+}
+
+/* ============================================================================
+   LIST
+   ============================================================================ */
+
+.dropdown-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ============================================================================
+   ITEM (one row)
+   ============================================================================ */
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  color: var(--text-main, #14171d);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.dropdown-content--s .dropdown-item {
+  height: 32px;
+  padding: 0 12px;
+}
+
+.dropdown-content--xs .dropdown-item {
+  height: 24px;
+  padding: 0 8px;
+}
+
+/* A second line lets the row grow past the size's height */
+.dropdown-item--with-description,
+.dropdown-content--s .dropdown-item--with-description,
+.dropdown-content--xs .dropdown-item--with-description {
+  height: auto;
+  min-height: 40px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background-color: var(--background-tertiary, #eff1f4);
+}
+
+.dropdown-item[aria-disabled='true'] {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.dropdown-item--selected .dropdown-item__label {
+  color: var(--primary-default, #063b9e);
+}
+
+.dropdown-item__box {
+  flex-shrink: 0;
+}
+
+/* The row takes the hover; the drawn box keeps its own colours */
+.dropdown-item:hover .dropdown-item__box[data-state='unchecked'] {
+  border-color: var(--primary-default, #063b9e);
+}
+
+.dropdown-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-secondary, #63728a);
+}
+
+.dropdown-item__texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dropdown-item__label,
+.dropdown-item__description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-item__description {
+  color: var(--text-secondary, #63728a);
+}
+
+.dropdown-item__trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--text-secondary, #63728a);
+}
+
+/* ============================================================================
+   LABEL / SEPARATOR
+   ============================================================================ */
+
+.dropdown-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 16px;
+  color: var(--text-secondary, #63728a);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.dropdown-content--xs .dropdown-label,
+.dropdown-content--s .dropdown-label {
+  padding: 0 12px;
+}
+
+.dropdown-separator {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--border-moderate, #ced5dd);
+}

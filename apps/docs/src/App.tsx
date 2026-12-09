@@ -39,6 +39,7 @@ import WorkspacePage from './pages/Workspace';
 import ToolTilePage from './pages/ToolTile';
 import ChipPage from './pages/Chip';
 import DropdownMenuPage from './pages/DropdownMenu';
+import DropdownPage from './pages/Dropdown';
 import StudyStatusPage from './pages/StudyStatus';
 import StudyRowPage from './pages/StudyRow';
 import StudyTableHeaderPage from './pages/StudyTableHeader';
@@ -113,6 +114,7 @@ function App() {
               <Route path="/components/avatar" element={<AvatarPage />} />
               <Route path="/components/chip" element={<ChipPage />} />
               <Route path="/components/dropdown-menu" element={<DropdownMenuPage />} />
+              <Route path="/components/dropdown" element={<DropdownPage />} />
               <Route path="/components/empty-state" element={<EmptyStatePage />} />
               <Route path="/composites" element={<Navigate to="/composites/modal" replace />} />
               <Route path="/composites/modal" element={<Modal />} />

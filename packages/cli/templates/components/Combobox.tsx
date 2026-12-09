@@ -5,12 +5,16 @@ import { Icon } from './Icon';
 import { FieldLabel, type FieldAction } from './FieldLabel';
 import './Combobox.css';
 
+/** Look of the field: Default (filled, with a line under it) or Outlined (a thin border all around, on the main background). */
+export type ComboboxVariant = 'Default' | 'Outlined';
 export type ComboboxSize = 'XS' | 'S' | 'M' | 'L';
 export type ComboboxState = 'Default' | 'Error' | 'Valid' | 'Disabled' | 'Read-only';
 
 export interface ComboboxOption {
   value: string;
   label: string;
+  /** Second line under the label, smaller and greyed */
+  description?: string;
 }
 
 export interface ComboboxProps {
@@ -32,6 +36,11 @@ export interface ComboboxProps {
    * @default 'M'
    */
   size?: ComboboxSize;
+  /**
+   * Look of the field
+   * @default 'Default'
+   */
+  variant?: ComboboxVariant;
   /**
    * Validation state
    * @default 'Default'
@@ -135,6 +144,7 @@ export function Combobox({
   legend = 'Legend',
   placeholder = 'Search...',
   size = 'M',
+  variant = 'Default',
   state = 'Default',
   showLabel = true,
   showLegend = false,
@@ -308,6 +318,7 @@ export function Combobox({
   const inputWrapperClasses = [
     'combobox-input-wrapper',
     `combobox-input-wrapper--${size.toLowerCase()}`,
+    variant === 'Outlined' && 'combobox-input-wrapper--outlined',
     isError && 'combobox-input-wrapper--error',
     isValid && 'combobox-input-wrapper--valid',
     isDisabled && 'combobox-input-wrapper--disabled',
@@ -398,6 +409,7 @@ export function Combobox({
                       `combobox-item--${size.toLowerCase()}`,
                       index === highlightedIndex && 'combobox-item--highlighted',
                       option.value === value && 'combobox-item--selected',
+                      option.description && 'combobox-item--with-description',
                     ]
                       .filter(Boolean)
                       .join(' ')}
@@ -409,7 +421,14 @@ export function Combobox({
                       handleSelectOption(option);
                     }}
                   >
-                    {option.label}
+                    {option.description ? (
+                      <span className="combobox-item__texts">
+                        <span>{option.label}</span>
+                        <span className="combobox-item__description label-regular-xs">{option.description}</span>
+                      </span>
+                    ) : (
+                      option.label
+                    )}
                   </div>
                 ))
               ) : (

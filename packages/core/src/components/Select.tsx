@@ -5,12 +5,16 @@ import { Icon } from './Icon';
 import { FieldLabel, type FieldAction } from './FieldLabel';
 import './Select.css';
 
+/** Look of the field: Default (filled, with a line under it) or Outlined (a thin border all around, on the main background). */
+export type SelectVariant = 'Default' | 'Outlined';
 export type SelectSize = 'XS' | 'S' | 'M' | 'L';
 export type SelectState = 'Default' | 'Hover' | 'Active' | 'Disabled' | 'Error' | 'Valid' | 'Read-only';
 
 export interface SelectOption {
   value: string;
   label: string;
+  /** Second line under the label, smaller and greyed */
+  description?: string;
 }
 
 export interface SelectProps {
@@ -32,6 +36,11 @@ export interface SelectProps {
    * @default 'M'
    */
   size?: SelectSize;
+  /**
+   * Look of the field
+   * @default 'Default'
+   */
+  variant?: SelectVariant;
   /**
    * État du select
    * @default 'Default'
@@ -126,6 +135,7 @@ export function Select({
   legend = 'Legend',
   placeholder = 'Select an option',
   size = 'M',
+  variant = 'Default',
   state = 'Default',
   showLabel = true,
   showLegend = false,
@@ -205,6 +215,7 @@ export function Select({
   const triggerClasses = [
     'select-trigger',
     `select-trigger--${size.toLowerCase()}`,
+    variant === 'Outlined' && 'select-trigger--outlined',
     isError && 'select-trigger--error',
     isValid && 'select-trigger--valid',
   ]
@@ -258,9 +269,12 @@ export function Select({
                 <SelectPrimitive.Item
                   key={option.value}
                   value={option.value}
-                  className={`select-item select-item--${size.toLowerCase()}`}
+                  className={`select-item select-item--${size.toLowerCase()}${option.description ? ' select-item--with-description' : ''}`}
                 >
                   <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
+                  {option.description && (
+                    <span className="select-item__description label-regular-xs">{option.description}</span>
+                  )}
                 </SelectPrimitive.Item>
               ))}
             </SelectPrimitive.Viewport>

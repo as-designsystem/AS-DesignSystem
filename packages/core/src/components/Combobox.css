@@ -312,3 +312,60 @@
 .combobox-container--valid .combobox-legend {
   color: var(--feedback-success-default, #08875b);
 }
+
+/* ============================================================================
+   VARIANT: Outlined
+   A thin border all around, on the main background; the border takes the
+   primary colour while open or focused, and the state colours.
+   ============================================================================ */
+
+.combobox-input-wrapper--outlined {
+  border-radius: var(--radius-xs, 3px);
+  background-color: var(--background-main, #ffffff);
+  box-shadow: inset 0 0 0 1px var(--border-default, #919cb0);
+}
+
+.combobox-input-wrapper--outlined:hover {
+  background-color: var(--background-main, #ffffff);
+  box-shadow: inset 0 0 0 1px var(--text-secondary, #63728a);
+}
+
+.combobox-input-wrapper--outlined:focus-within, .combobox-input-wrapper--outlined.combobox-input-wrapper--open {
+  background-color: var(--background-main, #ffffff);
+  box-shadow: inset 0 0 0 1px var(--primary-default, #063b9e);
+}
+
+.combobox-input-wrapper--outlined.combobox-input-wrapper--error,
+.combobox-input-wrapper--outlined.combobox-input-wrapper--error:hover {
+  box-shadow: inset 0 0 0 1px var(--feedback-error-default, #e4002b);
+}
+
+.combobox-input-wrapper--outlined.combobox-input-wrapper--valid,
+.combobox-input-wrapper--outlined.combobox-input-wrapper--valid:hover {
+  box-shadow: inset 0 0 0 1px var(--feedback-success-default, #08875b);
+}
+
+/* ============================================================================
+   OPTION DESCRIPTION
+   A second line under the label; the row grows to hold it.
+   ============================================================================ */
+
+.combobox-item--with-description {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: auto;
+  min-height: 40px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.combobox-item__texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.combobox-item__description {
+  color: var(--text-secondary, #63728a);
+}

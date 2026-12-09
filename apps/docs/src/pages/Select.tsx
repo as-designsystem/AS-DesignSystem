@@ -7,6 +7,13 @@ import CodeModal from '../components/CodeModal';
 import InstallCommand from '../components/InstallCommand';
 import './Select.css';
 
+const domainOptions = [
+  { value: 'crew-planning', label: 'Crew Planning', description: 'Claire Dubois' },
+  { value: 'flight-operations', label: 'Flight Operations', description: 'Julien Marchand' },
+  { value: 'passenger-traffic', label: 'Passenger Traffic', description: 'Amina Diallo' },
+  { value: 'maintenance', label: 'Maintenance', description: 'Hanna Vogel' },
+];
+
 export default function SelectPage() {
   const [openModal, setOpenModal] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'examples' | 'props'>('examples');
@@ -135,6 +142,58 @@ const options = [
                 <div style={{ width: '300px' }}>
                   <Select label="Country" options={countryOptions} size="M" value={selectValue} onValueChange={setSelectValue} labelPosition="left" />
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Outlined Variant */}
+          <section className="component-section">
+            <div className="section-header">
+              <h2
+                className="heading-6"
+                style={{
+                  marginTop: '32px',
+                  marginBottom: '16px',
+                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
+                }}
+              >
+                Outlined Variant
+              </h2>
+            </div>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              A thin border all around, on the main background. The border takes the primary colour while open.
+            </p>
+            <div className="example-container">
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', rowGap: '28px', maxWidth: '360px' }}>
+                <Select label="Default" placeholder="Select a domain" options={domainOptions} variant="Outlined" />
+                <Select label="Error" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Error" legend="This field is required" showLegend />
+                <Select label="Valid" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Valid" legend="Input validated" showLegend />
+                <Select label="Disabled" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Disabled" />
+                <Select label="Read-only" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Read-only" value="crew-planning" />
+              </div>
+            </div>
+          </section>
+
+          {/* Options with a description */}
+          <section className="component-section">
+            <div className="section-header">
+              <h2
+                className="heading-6"
+                style={{
+                  marginTop: '32px',
+                  marginBottom: '16px',
+                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
+                }}
+              >
+                Options with a description
+              </h2>
+            </div>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              An option can carry a second line, smaller and greyed, under its label.
+            </p>
+            <div className="example-container">
+              <div style={{ maxWidth: '360px' }}>
+                <Select label="Domain" placeholder="Select a domain" options={domainOptions} />
               </div>
             </div>
           </section>

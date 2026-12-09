@@ -1779,6 +1779,33 @@ export const components: RegistryItem[] = [
     ],
   },
   {
+    name: 'dropdown',
+    type: 'component',
+    displayName: 'Dropdown',
+    description: 'A dropdown panel you compose: any trigger, an optional search field, rows with an optional checkbox, icon, second line and right slot, section labels and separators',
+    files: [
+      {
+        path: 'templates/components/Dropdown.tsx',
+        target: 'components/Dropdown.tsx',
+        type: 'component',
+      },
+      {
+        path: 'templates/components/Dropdown.css',
+        target: 'components/Dropdown.css',
+        type: 'style',
+      },
+    ],
+    dependencies: ['icon', 'checkbox'],
+    externalDependencies: {
+      '@radix-ui/react-popover': '^1.1.4',
+    },
+    cssImports: [
+      '@/design-system/tokens/typography.css',
+      '@/design-system/tokens/colors.css',
+      '@/design-system/tokens/radius.css',
+    ],
+  },
+  {
     name: 'dropdown-menu',
     type: 'component',
     displayName: 'DropdownMenu',

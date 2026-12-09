@@ -55,6 +55,7 @@
     "./StudyRow.css": "./dist/StudyRow.css",
     "./StudyTableHeader.css": "./dist/StudyTableHeader.css",
     "./DropdownMenu.css": "./dist/DropdownMenu.css",
+    "./Dropdown.css": "./dist/Dropdown.css",
     "./Calendar.css": "./dist/Calendar.css",
     "./TimePicker.css": "./dist/TimePicker.css",
     "./DateTimePicker.css": "./dist/DateTimePicker.css",
