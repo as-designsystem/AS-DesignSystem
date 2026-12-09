@@ -293,10 +293,12 @@ export default function TextInputPage() {
               A thin border all around, on the main background. The border takes the primary colour while typing.
             </p>
             <div className="example-container">
-              <div className="textinput-examples">
-                <TextInput label="Name" placeholder="Product name" variant="Outlined" size="S" />
-                <TextInput label="Search" placeholder="Search a dataset" variant="Outlined" size="S" showLeftIcon leftIcon="search" />
-                <TextInput label="Name" placeholder="Product name" variant="Outlined" size="S" state="Error" legend="This product already exists" showLegend />
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', rowGap: '28px', maxWidth: '360px' }}>
+                <TextInput label="Default" placeholder="Enter text..." variant="Outlined" />
+                <TextInput label="Error" placeholder="Enter text..." variant="Outlined" state="Error" legend="This field is required" showLegend />
+                <TextInput label="Valid" placeholder="Enter text..." variant="Outlined" state="Valid" legend="Input validated" showLegend />
+                <TextInput label="Disabled" placeholder="Enter text..." variant="Outlined" disabled />
+                <TextInput label="Read-only" value="Read-only value" variant="Outlined" readOnly />
               </div>
             </div>
           </section>
