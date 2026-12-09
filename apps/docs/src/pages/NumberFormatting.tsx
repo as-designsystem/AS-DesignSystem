@@ -11,6 +11,9 @@ import {
   unitLabel,
   currencyLabel,
   rateLabel,
+  formatDate,
+  formatDateTime,
+  formatYear,
   agGridColumnTypes,
   BUSINESS_UNITS,
   type BusinessUnit,
@@ -26,6 +29,9 @@ import './NumberFormatting.css';
 ModuleRegistry.registerModules([AllCommunityModule]);
 
 // --- Rules: one line each, a correct output (live) and what to avoid ---
+
+// Fixed sample date for every date example on the page
+const SAMPLE_DATE = new Date(2026, 9, 14, 14, 30);
 
 const rules: { rule: string; detail: string; good: string; bad: string }[] = [
   {
@@ -65,6 +71,18 @@ const rules: { rule: string; detail: string; good: string; bad: string }[] = [
     bad: '0.12 $/pax km',
   },
   {
+    rule: 'Dates',
+    detail: 'Written in the user\'s language, month in letters by default. Never built by hand.',
+    good: formatDate(SAMPLE_DATE),
+    bad: '10/14/26 · 2026-10-14',
+  },
+  {
+    rule: 'Years',
+    detail: 'No thousands separator. Relative years N, N+1 (French) or Y, Y+1 (English), never mixed with 2026 in one table.',
+    good: `${formatYear(2026)} · N+1`,
+    bad: `${formatNumber(2026)} · 2026+1`,
+  },
+  {
     rule: 'Charts',
     detail: 'Currency behaves like a unit: up in the axis title with its scale, ticks show the number only. Tooltips keep the currency.',
     good: `Revenue (${currencyLabel({ currency: 'USD', scale: 'M' })}) → ${formatNumber(220)}`,
@@ -72,7 +90,7 @@ const rules: { rule: string; detail: string; good: string; bad: string }[] = [
   },
   {
     rule: 'Tables',
-    detail: 'Text left, numbers right (tabular-nums). Unit in the header, currency in each cell.',
+    detail: 'Text, dates and years left; numbers right (tabular-nums). Unit in the header, currency in each cell.',
     good: `Distance (${unitLabel('kilometer')}) → ${formatNumber(5837)}`,
     bad: 'Distance → 5837 km',
   },
@@ -87,6 +105,9 @@ const api: { fn: string; use: string; call: string; output: string }[] = [
   { fn: 'formatUnit', use: 'Standard unit', call: "formatUnit(2.5, 'hour', 1)", output: formatUnit(2.5, 'hour', 1) },
   { fn: 'formatBusinessUnit', use: 'Business unit', call: "formatBusinessUnit(350, 'flightLevel')", output: formatBusinessUnit(350, 'flightLevel') },
   { fn: 'formatBusinessUnit', use: 'Large quantity', call: "formatBusinessUnit(4300000, 'flightHours', 1, { scale: 'M' })", output: formatBusinessUnit(4300000, 'flightHours', 1, { scale: 'M' }) },
+  { fn: 'formatDate', use: 'Date', call: "formatDate('2026-10-14')", output: formatDate('2026-10-14') },
+  { fn: 'formatDateTime', use: 'Date and time', call: 'formatDateTime(date)', output: formatDateTime(SAMPLE_DATE) },
+  { fn: 'formatYear', use: 'Year', call: 'formatYear(2026)', output: formatYear(2026) },
   { fn: 'unitLabel', use: 'Unit alone (headers)', call: "unitLabel('kilometer')", output: unitLabel('kilometer') },
   { fn: 'currencyLabel', use: 'Currency alone (chart axis titles)', call: "currencyLabel({ currency: 'USD', scale: 'M' })", output: currencyLabel({ currency: 'USD', scale: 'M' }) },
   { fn: 'rateLabel', use: 'Rate alone (chart axis titles)', call: "rateLabel('rpk', { currency: 'USD' })", output: rateLabel('rpk', { currency: 'USD' }) },
@@ -126,8 +147,22 @@ const rates: { metric: string; means: string; call: string; output: string }[] =
 
 // --- Tables ---
 
+// --- Dates reference (both languages side by side, whatever the browser's) ---
+
+const dateIn = (locale: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(locale, options).format(SAMPLE_DATE);
+
+const dateStyles: { call: string; options: Intl.DateTimeFormatOptions; note: string }[] = [
+  { call: 'formatDate(d)', options: { dateStyle: 'medium' }, note: 'Default, everywhere' },
+  { call: "formatDate(d, 'long')", options: { dateStyle: 'long' }, note: 'Headers, documents' },
+  { call: "formatDate(d, 'short')", options: { dateStyle: 'short' }, note: 'Avoid: 2-digit year in English' },
+  { call: 'formatDateTime(d)', options: { dateStyle: 'medium', timeStyle: 'short' }, note: 'Date with time' },
+];
+
 const columnTypes: { type: string; shows: string; context: string }[] = [
   { type: 'text', shows: 'Left-aligned text', context: '—' },
+  { type: 'date', shows: `${formatDate(SAMPLE_DATE)}, left-aligned`, context: "{ style? }" },
+  { type: 'year', shows: `${formatYear(2026)}, left-aligned`, context: '—' },
   { type: 'number', shows: formatNumber(1234567), context: '{ decimals?, scale? }' },
   { type: 'unit', shows: `Header "Distance (km)", cells ${formatNumber(5837)}`, context: "{ unit, decimals?, scale? }" },
   { type: 'currency', shows: `${formatCurrency(381200, { scale: 'k', decimals: 1 })} · ${formatCurrency(-32080, { scale: 'k', decimals: 1 })}`, context: '{ currency?, scale?, decimals?, accounting? }' },
@@ -136,6 +171,7 @@ const columnTypes: { type: string; shows: string; context: string }[] = [
 
 const tableColDefs: ColDef[] = [
   { field: 'route', headerName: 'Route', type: 'text', flex: 1 },
+  { field: 'opened', headerName: 'Opened', type: 'date', flex: 1 },
   { field: 'distance', headerName: 'Distance', type: 'unit', context: { unit: 'kilometer' }, flex: 1 },
   { field: 'flights', headerName: 'Flights', type: 'number', flex: 1 },
   { field: 'loadFactor', headerName: 'Load factor', type: 'unit', context: { unit: 'percent', decimals: 1 }, flex: 1 },
@@ -144,10 +180,10 @@ const tableColDefs: ColDef[] = [
 ];
 
 const tableRows = [
-  { route: 'CDG – JFK', distance: 5837, flights: 62, loadFactor: 87.3, revenue: 4123500, margin: 381200 },
-  { route: 'ORY – FDF', distance: 6858, flights: 31, loadFactor: 91.8, revenue: 1189000, margin: 74150 },
-  { route: 'NCE – LHR', distance: 1035, flights: 186, loadFactor: 76.4, revenue: 964100, margin: -32080 },
-  { route: 'TLS – AMS', distance: 1076, flights: 93, loadFactor: 69.1, revenue: 417700, margin: -114500 },
+  { route: 'CDG – JFK', opened: '2019-03-31', distance: 5837, flights: 62, loadFactor: 87.3, revenue: 4123500, margin: 381200 },
+  { route: 'ORY – FDF', opened: '2021-11-02', distance: 6858, flights: 31, loadFactor: 91.8, revenue: 1189000, margin: 74150 },
+  { route: 'NCE – LHR', opened: '2018-06-15', distance: 1035, flights: 186, loadFactor: 76.4, revenue: 964100, margin: -32080 },
+  { route: 'TLS – AMS', opened: '2023-04-01', distance: 1076, flights: 93, loadFactor: 69.1, revenue: 417700, margin: -114500 },
 ];
 
 // --- Code snippets ---
@@ -155,7 +191,7 @@ const tableRows = [
 const usageCode = `// asds add number-format
 import {
   formatNumber, formatCurrency, formatRate, formatUnit, formatBusinessUnit, unitLabel,
-  currencyLabel, rateLabel,
+  currencyLabel, rateLabel, formatDate, formatDateTime, formatYear,
 } from '@/design-system/utils/numberFormat';
 
 formatNumber(1234567);                                     // "${formatNumber(1234567)}"
@@ -170,9 +206,13 @@ formatNumber(21000, 1, { scale: 'k' });                    // "${formatNumber(21
 unitLabel('kilometer');                                    // "${unitLabel('kilometer')}"
 currencyLabel({ currency: 'USD', scale: 'M' });            // "${currencyLabel({ currency: 'USD', scale: 'M' })}"
 rateLabel('rpk', { currency: 'USD' });                     // "${rateLabel('rpk', { currency: 'USD' })}"
+formatDate('2026-10-14');                                  // "${formatDate('2026-10-14')}"
+formatDateTime(new Date(2026, 9, 14, 14, 30));             // "${formatDateTime(SAMPLE_DATE)}"
+formatYear(2026);                                          // "${formatYear(2026)}" (never formatNumber: "${formatNumber(2026)}")
 
 // Currency options: { currency = 'EUR', scale = 'none' | 'k' | 'M', decimals = 0, accounting = false }
 // formatNumber, formatUnit, formatBusinessUnit: (value, …, decimals = 0, { scale = 'none' | 'k' | 'M' })
+// formatDate, formatDateTime: (Date | ISO string | timestamp, style = 'short' | 'medium' | 'long')
 // Locale: the browser's language (LOCALE constant in numberFormat.ts)`;
 
 const tableCode = `// asds add ag-grid-column-types
@@ -182,6 +222,7 @@ import { agGridColumnTypes } from '@/design-system/utils/agGridColumnTypes';
 // Columns only declare a type (+ options in context)
 const colDefs: ColDef[] = [
   { field: 'route', headerName: 'Route', type: 'text' },
+  { field: 'opened', headerName: 'Opened', type: 'date' },
   { field: 'distance', headerName: 'Distance', type: 'unit', context: { unit: 'kilometer' } },
   { field: 'flights', headerName: 'Flights', type: 'number' },
   { field: 'loadFactor', headerName: 'Load factor', type: 'unit', context: { unit: 'percent', decimals: 1 } },
@@ -271,7 +312,7 @@ export default function NumberFormattingPage() {
             </thead>
             <tbody>
               {api.map((a) => (
-                <tr key={a.fn}>
+                <tr key={a.call}>
                   <td>{a.use}</td>
                   <td><code>{a.call}</code></td>
                   <td className="nf-table__value">{a.output}</td>
@@ -372,6 +413,38 @@ export default function NumberFormattingPage() {
                   </td>
                   <td><code>{r.call}</code></td>
                   <td className="nf-table__value nf-right">{r.output}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Dates */}
+      <section className="component-section">
+        <SectionTitle title="Dates" />
+        <div className="example-container">
+          <p className="nf-note label-regular-s" style={{ margin: '0 0 12px' }}>
+            Dates go through <code>formatDate</code> / <code>formatDateTime</code> (built on{' '}
+            <code>Intl.DateTimeFormat</code>). Years go through <code>formatYear</code>. In tables,
+            dates and years are left-aligned: they are not quantities.
+          </p>
+          <table className="nf-table label-regular-s">
+            <thead>
+              <tr className="label-bold-s">
+                <th>Call</th>
+                <th>English (US)</th>
+                <th>French (FR)</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dateStyles.map((d) => (
+                <tr key={d.call}>
+                  <td><code>{d.call}</code></td>
+                  <td className="nf-table__value">{dateIn('en-US', d.options)}</td>
+                  <td className="nf-table__value">{dateIn('fr-FR', d.options)}</td>
+                  <td className="nf-table__detail" style={{ marginTop: 0 }}>{d.note}</td>
                 </tr>
               ))}
             </tbody>

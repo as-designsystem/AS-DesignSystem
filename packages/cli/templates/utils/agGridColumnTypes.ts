@@ -5,7 +5,9 @@
  *
  * Usage: <AgGridReact columnTypes={agGridColumnTypes} ... />
  */
-import { SCALE_FACTOR, formatNumber, formatCurrency, formatRate, unitLabel, type Scale } from './numberFormat';
+import {
+  SCALE_FACTOR, formatNumber, formatCurrency, formatRate, formatDate, formatYear, unitLabel, type Scale,
+} from './numberFormat';
 
 // Minimal AG-Grid shapes, so this file needs no ag-grid import
 interface ColumnContext {
@@ -31,6 +33,15 @@ const numeric: ColumnType = {
 export const agGridColumnTypes: Record<string, ColumnType> = {
   // Left-aligned (AG-Grid default)
   text: {},
+
+  // Dates and years are not quantities: left-aligned like text.
+  // context: { style?: 'short' | 'medium' | 'long' }
+  date: {
+    valueFormatter: (p) => (p.value == null ? '' : formatDate(p.value, p.colDef.context?.style)),
+  },
+  year: {
+    valueFormatter: (p) => (p.value == null ? '' : formatYear(p.value)),
+  },
 
   // context: { decimals?: number, scale?: 'none' | 'k' | 'M' }
   number: {

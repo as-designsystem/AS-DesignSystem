@@ -1,6 +1,7 @@
 /**
- * numberFormat.ts — the single place where numbers become strings.
- * Everything goes through Intl.NumberFormat: no toFixed(), no hardcoded symbols.
+ * numberFormat.ts — the single place where numbers and dates become strings.
+ * Everything goes through Intl.NumberFormat / Intl.DateTimeFormat:
+ * no toFixed(), no hardcoded symbols, no hand-built date strings.
  */
 
 /**
@@ -182,4 +183,40 @@ export function unitLabel(unit: StandardUnit | BusinessUnit): string {
   if (unit in BUSINESS_UNITS) return BUSINESS_UNITS[unit as BusinessUnit];
   const parts = getFormatter({ style: 'unit', unit }).formatToParts(2);
   return parts.find((p) => p.type === 'unit')?.value ?? unit;
+}
+
+// --- Dates ---
+
+export type DateInput = Date | string | number;
+export type DateStyle = 'short' | 'medium' | 'long';
+
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+function getDateFormatter(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = JSON.stringify(options);
+  if (!dateFormatters.has(key)) dateFormatters.set(key, new Intl.DateTimeFormat(LOCALE, options));
+  return dateFormatters.get(key)!;
+}
+
+// A date-only ISO string ("2026-10-14") is a calendar day: read it in local time, not UTC
+function toDate(value: DateInput): Date {
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const [y, m, d] = value.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  return value instanceof Date ? value : new Date(value);
+}
+
+/** Date in the user's language: "Oct 14, 2026" / "14 oct. 2026" */
+export function formatDate(value: DateInput, style: DateStyle = 'medium'): string {
+  return getDateFormatter({ dateStyle: style }).format(toDate(value));
+}
+
+/** Date and time: "Oct 14, 2026, 2:30 PM" / "14 oct. 2026, 14:30" */
+export function formatDateTime(value: DateInput, style: DateStyle = 'medium'): string {
+  return getDateFormatter({ dateStyle: style, timeStyle: 'short' }).format(toDate(value));
+}
+
+/** Year without thousands separator: "2026", never "2,026" */
+export function formatYear(year: number): string {
+  return getFormatter({ useGrouping: false }).format(year);
 }
