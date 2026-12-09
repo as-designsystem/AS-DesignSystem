@@ -217,7 +217,8 @@
   --button-tone-active: var(--feedback-warning-active, #ddab17);
   --button-tone-border: var(--feedback-warning-default, #ffc929);
   /* Yellow is too light for white text: solid warning buttons use the dark text colour. */
-  --button-on-tone: var(--feedback-warning-text, #554000);
+  /* Yellow stays light in both modes, so the text on it stays dark in both. */
+  --button-on-tone: var(--yellow-100, #554000);
   --button-tone-t-hover: color-mix(in srgb, var(--feedback-warning-default, #ffc929) 10%, transparent);
   --button-tone-t-active: color-mix(in srgb, var(--feedback-warning-default, #ffc929) 20%, transparent);
   --button-tone-t-press: color-mix(in srgb, var(--feedback-warning-default, #ffc929) 30%, transparent);
