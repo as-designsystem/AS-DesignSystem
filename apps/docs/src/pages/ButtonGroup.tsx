@@ -594,21 +594,6 @@ function Example() {
                   />
                 </div>
                 <div className="button-group-example-row">
-                  <span className="example-label">Bordered, Neutral, Soft:</span>
-                  <ButtonGroup
-                    variant="Bordered"
-                    tone="Neutral"
-                    selectedVariant="Soft"
-                    options={[
-                      { value: 'viewer', label: 'Viewer' },
-                      { value: 'editor', label: 'Editor' },
-                    ]}
-                    value={toneValue}
-                    onChange={setToneValue}
-                    size="S"
-                  />
-                </div>
-                <div className="button-group-example-row">
                   <span className="example-label">Neutral, Soft:</span>
                   <ButtonGroup
                     tone="Neutral"
