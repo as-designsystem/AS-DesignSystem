@@ -118,3 +118,19 @@
   opacity: 0.3;
   pointer-events: none;
 }
+
+/* ============================================================================
+   VARIANT: Bordered
+   Like Default, on the main background inside a thin border. The 1px border
+   is taken from the padding, so the group keeps the height of its size.
+   ============================================================================ */
+
+.button-group--bordered {
+  background-color: var(--background-main, #ffffff);
+  border: 1px solid var(--border-moderate, var(--cool-grey-30, #d3d8de));
+  padding: 3px;
+}
+
+.button-group--bordered.button-group--xs {
+  padding: 1px;
+}

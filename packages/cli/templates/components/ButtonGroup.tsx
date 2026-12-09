@@ -7,7 +7,7 @@ import { SimpleTooltip } from './Tooltip';
 
 export type ButtonGroupLayout = 'horizontal' | 'vertical';
 export type ButtonGroupSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
-export type ButtonGroupVariant = 'Default' | 'Outlined';
+export type ButtonGroupVariant = 'Default' | 'Outlined' | 'Bordered';
 export type ButtonGroupTone = ButtonTone;
 export type ButtonGroupSelectedVariant = 'Default' | 'Tinted' | 'Soft';
 
@@ -72,6 +72,7 @@ export interface ButtonGroupProps {
    * Variant of the ButtonGroup
    * - Default: background container with ghost/default toggle buttons
    * - Outlined: no background, outlined buttons joined together
+   * - Bordered: like Default, on the main background inside a thin border
    * @default 'Default'
    */
   variant?: ButtonGroupVariant;
@@ -138,6 +139,7 @@ export function ButtonGroup({
     `button-group--${layout}`,
     `button-group--${size.toLowerCase()}`,
     isOutlined ? 'button-group--outlined' : '',
+    variant === 'Bordered' ? 'button-group--bordered' : '',
     disabled ? 'button-group--disabled' : '',
     className,
   ]

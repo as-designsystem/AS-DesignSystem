@@ -580,6 +580,21 @@ function Example() {
             <div className="example-container">
               <div className="button-group-examples">
                 <div className="button-group-example-row">
+                  <span className="example-label">Bordered, Neutral, Soft:</span>
+                  <ButtonGroup
+                    variant="Bordered"
+                    tone="Neutral"
+                    selectedVariant="Soft"
+                    options={[
+                      { value: 'viewer', label: 'Viewer' },
+                      { value: 'editor', label: 'Editor' },
+                    ]}
+                    value={toneValue}
+                    onChange={setToneValue}
+                    size="S"
+                  />
+                </div>
+                <div className="button-group-example-row">
                   <span className="example-label">Neutral, Soft:</span>
                   <ButtonGroup
                     tone="Neutral"
@@ -782,9 +797,9 @@ function Example() {
                 </tr>
                 <tr>
                   <td><code>variant</code></td>
-                  <td><code>'Default' | 'Outlined'</code></td>
+                  <td><code>'Default' | 'Outlined' | 'Bordered'</code></td>
                   <td><code>'Default'</code></td>
-                  <td>Visual variant. Outlined joins buttons with no container background</td>
+                  <td>Visual variant. Outlined joins buttons with no container background; Bordered puts the group on the main background inside a thin border</td>
                 </tr>
                 <tr>
                   <td><code>tone</code></td>
