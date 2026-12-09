@@ -1,6 +1,6 @@
 {
   "name": "@as-designsystem/cli",
-  "version": "0.115.1",
+  "version": "0.116.0",
   "description": "CLI tool to add AS Design System components to your project",
   "type": "module",
   "bin": {
