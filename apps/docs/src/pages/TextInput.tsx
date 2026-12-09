@@ -275,6 +275,32 @@ export default function TextInputPage() {
             </div>
           </section>
 
+          {/* Outlined Variant */}
+          <section className="component-section">
+            <div className="section-header">
+              <h2
+                className="heading-6"
+                style={{
+                  marginTop: '32px',
+                  marginBottom: '16px',
+                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
+                }}
+              >
+                Outlined Variant
+              </h2>
+            </div>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              A thin border all around, on the main background. The border takes the primary colour while typing.
+            </p>
+            <div className="example-container">
+              <div className="textinput-examples">
+                <TextInput label="Name" placeholder="Product name" variant="Outlined" size="S" />
+                <TextInput label="Search" placeholder="Search a dataset" variant="Outlined" size="S" showLeftIcon leftIcon="search" />
+                <TextInput label="Name" placeholder="Product name" variant="Outlined" size="S" state="Error" legend="This product already exists" showLegend />
+              </div>
+            </div>
+          </section>
+
           {/* Controlled Input Example */}
           <section className="component-section">
             <div className="section-header">
@@ -504,6 +530,18 @@ export default function TextInputPage() {
                     <code>'Legend'</code>
                   </td>
                   <td>Helper text below input</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>variant</code>
+                  </td>
+                  <td>
+                    <code>'Default' | 'Outlined'</code>
+                  </td>
+                  <td>
+                    <code>'Default'</code>
+                  </td>
+                  <td>Look of the field: filled with a line under it, or a thin border all around</td>
                 </tr>
                 <tr>
                   <td>

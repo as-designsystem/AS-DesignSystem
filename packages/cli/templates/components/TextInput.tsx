@@ -6,6 +6,8 @@ import './TextInput.css';
 
 export type TextInputSize = 'XS' | 'S' | 'M' | 'L';
 export type TextInputState = 'Default' | 'Error' | 'Valid';
+/** Look of the field: Default (filled, with a line under it) or Outlined (a thin border all around, on the main background). */
+export type TextInputVariant = 'Default' | 'Outlined';
 
 export interface TextInputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -22,6 +24,11 @@ export interface TextInputProps
    * @default 'M'
    */
   size?: TextInputSize;
+  /**
+   * Look of the field
+   * @default 'Default'
+   */
+  variant?: TextInputVariant;
   /**
    * Validation state of the input
    * @default 'Default'
@@ -120,6 +127,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       legend = 'Legend',
       placeholder = 'Placeholder',
       size = 'M',
+      variant = 'Default',
       state = 'Default',
       showLabel = true,
       showLegend = false,
@@ -185,6 +193,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     const inputWrapperClasses = [
       'text-input-wrapper',
       `text-input-wrapper--${size.toLowerCase()}`,
+      variant === 'Outlined' && 'text-input-wrapper--outlined',
       isError && 'text-input-wrapper--error',
       isValid && 'text-input-wrapper--valid',
       isDisabled && 'text-input-wrapper--disabled',
