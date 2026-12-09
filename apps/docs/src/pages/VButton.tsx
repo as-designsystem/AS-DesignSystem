@@ -153,6 +153,58 @@ export default function VButtonPage() {
             </div>
           </section>
 
+      <section className="component-section">
+        <h2 className="heading-6" style={{ marginTop: '32px', marginBottom: '16px', color: 'var(--text-corporate, var(--sea-blue-90, #00205b))' }}>
+          Tones, Tinted and Soft
+        </h2>
+        <div className="example-container">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <VButton label="Primary" icon="settings" tone="Primary" variant="Default" size="M" />
+              <VButton label="Primary" icon="settings" tone="Primary" variant="Outlined" size="M" />
+              <VButton label="Primary" icon="settings" tone="Primary" variant="Ghost" size="M" />
+              <VButton label="Primary" icon="settings" tone="Primary" variant="Tinted" size="M" />
+              <VButton label="Primary" icon="settings" tone="Primary" variant="Soft" size="M" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <VButton label="Neutral" icon="settings" tone="Neutral" variant="Default" size="M" />
+              <VButton label="Neutral" icon="settings" tone="Neutral" variant="Outlined" size="M" />
+              <VButton label="Neutral" icon="settings" tone="Neutral" variant="Ghost" size="M" />
+              <VButton label="Neutral" icon="settings" tone="Neutral" variant="Tinted" size="M" />
+              <VButton label="Neutral" icon="settings" tone="Neutral" variant="Soft" size="M" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <VButton label="Error" icon="settings" tone="Error" variant="Default" size="M" />
+              <VButton label="Error" icon="settings" tone="Error" variant="Outlined" size="M" />
+              <VButton label="Error" icon="settings" tone="Error" variant="Ghost" size="M" />
+              <VButton label="Error" icon="settings" tone="Error" variant="Tinted" size="M" />
+              <VButton label="Error" icon="settings" tone="Error" variant="Soft" size="M" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <VButton label="Warning" icon="settings" tone="Warning" variant="Default" size="M" />
+              <VButton label="Warning" icon="settings" tone="Warning" variant="Outlined" size="M" />
+              <VButton label="Warning" icon="settings" tone="Warning" variant="Ghost" size="M" />
+              <VButton label="Warning" icon="settings" tone="Warning" variant="Tinted" size="M" />
+              <VButton label="Warning" icon="settings" tone="Warning" variant="Soft" size="M" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <VButton label="Validated" icon="settings" tone="Validated" variant="Default" size="M" />
+              <VButton label="Validated" icon="settings" tone="Validated" variant="Outlined" size="M" />
+              <VButton label="Validated" icon="settings" tone="Validated" variant="Ghost" size="M" />
+              <VButton label="Validated" icon="settings" tone="Validated" variant="Tinted" size="M" />
+              <VButton label="Validated" icon="settings" tone="Validated" variant="Soft" size="M" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <VButton label="Info" icon="settings" tone="Info" variant="Default" size="M" />
+              <VButton label="Info" icon="settings" tone="Info" variant="Outlined" size="M" />
+              <VButton label="Info" icon="settings" tone="Info" variant="Ghost" size="M" />
+              <VButton label="Info" icon="settings" tone="Info" variant="Tinted" size="M" />
+              <VButton label="Info" icon="settings" tone="Info" variant="Soft" size="M" />
+            </div>
+          </div>
+        </div>
+      </section>
+
         </>
       )}
 
@@ -205,10 +257,16 @@ export default function VButtonPage() {
                 </tr>
                 <tr>
                   <td><code>variant</code></td>
-                  <td><code>'Default' | 'Outlined' | 'Ghost'</code></td>
+                  <td><code>'Default' | 'Outlined' | 'Ghost' | 'Tinted' | 'Soft'</code></td>
                   <td><code>'Default'</code></td>
                   <td>Button variant</td>
                 </tr>
+              <tr>
+                <td><code>tone</code></td>
+                <td><code>'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info'</code></td>
+                <td><code>'Primary'</code></td>
+                <td>Colour family, as on Button</td>
+              </tr>
                 <tr>
                   <td><code>showLabel</code></td>
                   <td><code>boolean</code></td>

@@ -4,13 +4,19 @@ import './IconButton.css';
 
 export type IconButtonSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type IconButtonState = 'Default' | 'Hover' | 'Active' | 'Disabled';
-export type IconButtonVariant = 'Default' | 'Outlined' | 'Ghost';
+export type IconButtonVariant = 'Default' | 'Outlined' | 'Ghost' | 'Tinted' | 'Soft';
+/** Colour family, as Button's tone. */
+export type IconButtonTone = 'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info';
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /**
    * Icon name to display
    */
-  icon: string;
+  icon?: string;
+  /**
+   * Custom React element for the icon, in place of `icon` (e.g. an app's own glyph)
+   */
+  iconComponent?: React.ReactNode;
   /**
    * Size of the button
    * @default 'M'
@@ -27,6 +33,11 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
    */
   variant?: IconButtonVariant;
   /**
+   * Colour family
+   * @default 'Primary'
+   */
+  tone?: IconButtonTone;
+  /**
    * Alternative text for accessibility
    */
   alt?: string;
@@ -41,6 +52,7 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
  * ```tsx
  * <IconButton icon="settings" size="M" variant="Default" />
  * <IconButton icon="delete" size="S" variant="Outlined" />
+ * <IconButton iconComponent={<CrossIcon />} size="S" variant="Ghost" tone="Neutral" alt="Close" />
  * ```
  */
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(({
@@ -48,6 +60,8 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
   size = 'M',
   state = 'Default',
   variant = 'Default',
+  tone = 'Primary',
+  iconComponent,
   alt,
   className = '',
   disabled,
@@ -72,21 +86,14 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
     `icon-button--${size.toLowerCase()}`,
     `icon-button--${state.toLowerCase()}`,
     `icon-button--${variant.toLowerCase()}`,
+    tone !== 'Primary' ? `icon-button--tone-${tone.toLowerCase()}` : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  // Icon color based on variant
-  const getIconColor = () => {
-    if (variant === 'Default') {
-      return 'var(--text-negative, #ffffff)';
-    } else {
-      return 'currentColor';
-    }
-  };
-
-  const iconColor = getIconColor();
+  // The icon follows the button's text colour, which each variant and tone sets.
+  const iconColor = 'currentColor';
 
   return (
     <button
@@ -97,9 +104,10 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
       data-size={size}
       data-state={state}
       data-variant={variant}
+      data-tone={tone}
       {...props}
     >
-      <Icon name={icon} size={iconSize} color={iconColor} />
+      {icon ? <Icon name={icon} size={iconSize} color={iconColor} /> : iconComponent}
     </button>
   );
 });

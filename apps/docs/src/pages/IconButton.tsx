@@ -118,6 +118,58 @@ export default function IconButtonPage() {
           </div>
         </div>
       </section>
+      <section className="component-section">
+        <h2 className="heading-6" style={{ marginTop: '32px', marginBottom: '16px', color: 'var(--text-corporate, var(--sea-blue-90, #00205b))' }}>
+          Tones, Tinted and Soft
+        </h2>
+        <div className="example-container">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <IconButton icon="settings" tone="Primary" variant="Default" size="M" alt="Primary Default" />
+              <IconButton icon="settings" tone="Primary" variant="Outlined" size="M" alt="Primary Outlined" />
+              <IconButton icon="settings" tone="Primary" variant="Ghost" size="M" alt="Primary Ghost" />
+              <IconButton icon="settings" tone="Primary" variant="Tinted" size="M" alt="Primary Tinted" />
+              <IconButton icon="settings" tone="Primary" variant="Soft" size="M" alt="Primary Soft" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <IconButton icon="settings" tone="Neutral" variant="Default" size="M" alt="Neutral Default" />
+              <IconButton icon="settings" tone="Neutral" variant="Outlined" size="M" alt="Neutral Outlined" />
+              <IconButton icon="settings" tone="Neutral" variant="Ghost" size="M" alt="Neutral Ghost" />
+              <IconButton icon="settings" tone="Neutral" variant="Tinted" size="M" alt="Neutral Tinted" />
+              <IconButton icon="settings" tone="Neutral" variant="Soft" size="M" alt="Neutral Soft" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <IconButton icon="settings" tone="Error" variant="Default" size="M" alt="Error Default" />
+              <IconButton icon="settings" tone="Error" variant="Outlined" size="M" alt="Error Outlined" />
+              <IconButton icon="settings" tone="Error" variant="Ghost" size="M" alt="Error Ghost" />
+              <IconButton icon="settings" tone="Error" variant="Tinted" size="M" alt="Error Tinted" />
+              <IconButton icon="settings" tone="Error" variant="Soft" size="M" alt="Error Soft" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <IconButton icon="settings" tone="Warning" variant="Default" size="M" alt="Warning Default" />
+              <IconButton icon="settings" tone="Warning" variant="Outlined" size="M" alt="Warning Outlined" />
+              <IconButton icon="settings" tone="Warning" variant="Ghost" size="M" alt="Warning Ghost" />
+              <IconButton icon="settings" tone="Warning" variant="Tinted" size="M" alt="Warning Tinted" />
+              <IconButton icon="settings" tone="Warning" variant="Soft" size="M" alt="Warning Soft" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <IconButton icon="settings" tone="Validated" variant="Default" size="M" alt="Validated Default" />
+              <IconButton icon="settings" tone="Validated" variant="Outlined" size="M" alt="Validated Outlined" />
+              <IconButton icon="settings" tone="Validated" variant="Ghost" size="M" alt="Validated Ghost" />
+              <IconButton icon="settings" tone="Validated" variant="Tinted" size="M" alt="Validated Tinted" />
+              <IconButton icon="settings" tone="Validated" variant="Soft" size="M" alt="Validated Soft" />
+            </div>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <IconButton icon="settings" tone="Info" variant="Default" size="M" alt="Info Default" />
+              <IconButton icon="settings" tone="Info" variant="Outlined" size="M" alt="Info Outlined" />
+              <IconButton icon="settings" tone="Info" variant="Ghost" size="M" alt="Info Ghost" />
+              <IconButton icon="settings" tone="Info" variant="Tinted" size="M" alt="Info Tinted" />
+              <IconButton icon="settings" tone="Info" variant="Soft" size="M" alt="Info Soft" />
+            </div>
+          </div>
+        </div>
+      </section>
+
         </>
       )}
 
@@ -142,7 +194,7 @@ export default function IconButtonPage() {
                 <td><code>icon</code></td>
                 <td><code>string</code></td>
                 <td><code>-</code></td>
-                <td>Icon name to display (required)</td>
+                <td>Icon name to display (or use <code>iconComponent</code>)</td>
               </tr>
               <tr>
                 <td><code>size</code></td>
@@ -158,9 +210,21 @@ export default function IconButtonPage() {
               </tr>
               <tr>
                 <td><code>variant</code></td>
-                <td><code>'Default' | 'Outlined' | 'Ghost'</code></td>
+                <td><code>'Default' | 'Outlined' | 'Ghost' | 'Tinted' | 'Soft'</code></td>
                 <td><code>'Default'</code></td>
                 <td>Button variant</td>
+              </tr>
+              <tr>
+                <td><code>tone</code></td>
+                <td><code>'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info'</code></td>
+                <td><code>'Primary'</code></td>
+                <td>Colour family, as on Button</td>
+              </tr>
+              <tr>
+                <td><code>iconComponent</code></td>
+                <td><code>React.ReactNode</code></td>
+                <td><code>undefined</code></td>
+                <td>Custom icon element, in place of <code>icon</code></td>
               </tr>
               <tr>
                 <td><code>alt</code></td>

@@ -7,6 +7,8 @@ export type TabSize = 'S' | 'M' | 'L' | 'XL';
 export type TabStatus = 'Default' | 'Active';
 export type TabState = 'Default' | 'Hover' | 'Disabled';
 export type TabVariant = 'Default' | 'Container';
+/** Colour of the tabs not selected: Primary (the brand colour) or Neutral (grey text). The selected tab keeps the brand colour. */
+export type TabTone = 'Primary' | 'Neutral';
 
 export interface TabProps {
   /**
@@ -34,6 +36,11 @@ export interface TabProps {
    * @default 'Default'
    */
   variant?: TabVariant;
+  /**
+   * Colour of the tab when not selected
+   * @default 'Primary'
+   */
+  tone?: TabTone;
   /**
    * Left icon name
    */
@@ -75,6 +82,7 @@ export function Tab({
   status = 'Default',
   state = 'Default',
   variant = 'Default',
+  tone = 'Primary',
   leftIcon,
   rightIcon,
   disabled = false,
@@ -108,6 +116,7 @@ export function Tab({
     `tab--${status.toLowerCase()}`,
     `tab--${state.toLowerCase()}`,
     `tab--${variant.toLowerCase()}`,
+    tone !== 'Primary' ? `tab--tone-${tone.toLowerCase()}` : '',
     typographyClass,
     className,
   ]

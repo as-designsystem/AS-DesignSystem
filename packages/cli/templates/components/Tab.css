@@ -131,3 +131,17 @@
 .tab__label {
   white-space: nowrap;
 }
+
+/* ============================================================================
+   TONE: Neutral (tabs not selected in grey text; the selected one keeps the brand colour)
+   ============================================================================ */
+
+.tab--tone-neutral:not(.tab--active) {
+  color: var(--text-secondary, #505d74);
+}
+
+.tab--tone-neutral:not(:disabled):not(.tab--active):hover,
+.tab--tone-neutral.tab--hover:not(.tab--active) {
+  background-color: color-mix(in srgb, var(--text-main, #14171d) 10%, transparent);
+  color: var(--text-main, #14171d);
+}

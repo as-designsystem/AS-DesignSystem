@@ -4,7 +4,9 @@ import './VButton.css';
 
 export type VButtonSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type VButtonState = 'Default' | 'Hover' | 'Active' | 'Disabled';
-export type VButtonVariant = 'Default' | 'Outlined' | 'Ghost';
+export type VButtonVariant = 'Default' | 'Outlined' | 'Ghost' | 'Tinted' | 'Soft';
+/** Colour family, as Button's tone. */
+export type VButtonTone = 'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info';
 
 export interface VButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -26,6 +28,11 @@ export interface VButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
    * @default 'Default'
    */
   variant?: VButtonVariant;
+  /**
+   * Famille de couleur, comme le tone de Button
+   * @default 'Primary'
+   */
+  tone?: VButtonTone;
   /**
    * Nom de l'icône à afficher
    */
@@ -70,6 +77,7 @@ export const VButton = React.forwardRef<HTMLButtonElement, VButtonProps>(({
   size = 'M',
   state = 'Default',
   variant = 'Default',
+  tone = 'Primary',
   icon,
   iconComponent,
   showLabel = true,
@@ -109,21 +117,15 @@ export const VButton = React.forwardRef<HTMLButtonElement, VButtonProps>(({
     `vbutton--${size.toLowerCase()}`,
     `vbutton--${state.toLowerCase()}`,
     `vbutton--${variant.toLowerCase()}`,
+    tone !== 'Primary' ? `vbutton--tone-${tone.toLowerCase()}` : '',
     typographyClass,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const getIconColor = () => {
-    if (variant === 'Default') {
-      return 'var(--text-negative, #ffffff)';
-    } else {
-      return 'var(--primary-default, #063b9e)';
-    }
-  };
-
-  const iconColor = getIconColor();
+  // The icon follows the button's text colour, which each variant and tone sets.
+  const iconColor = 'currentColor';
 
   const labelStyle: React.CSSProperties | undefined = fontSize
     ? { fontSize: `${fontSize}px` }
@@ -137,6 +139,7 @@ export const VButton = React.forwardRef<HTMLButtonElement, VButtonProps>(({
       data-size={size}
       data-state={state}
       data-variant={variant}
+      data-tone={tone}
       style={style}
       {...props}
     >

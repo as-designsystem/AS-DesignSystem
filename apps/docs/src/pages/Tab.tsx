@@ -222,6 +222,21 @@ export default function TabPage() {
           </div>
         </div>
       </section>
+      <section className="component-section">
+        <h2 className="heading-6" style={{ marginTop: '32px', marginBottom: '16px', color: 'var(--text-corporate, var(--sea-blue-90, #00205b))' }}>
+          Neutral tone (tabs not selected in grey)
+        </h2>
+        <div className="example-container">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'flex' }}>
+              <Tab label="Selected" status="Active" tone="Neutral" />
+              <Tab label="Not selected" tone="Neutral" />
+              <Tab label="Not selected" tone="Neutral" />
+            </div>
+          </div>
+        </div>
+      </section>
+
         </>
       )}
 
@@ -271,6 +286,12 @@ export default function TabPage() {
                 <td><code>'Default' | 'Container'</code></td>
                 <td><code>'Default'</code></td>
                 <td>Tab variant (border style)</td>
+              </tr>
+              <tr>
+                <td><code>tone</code></td>
+                <td><code>'Primary' | 'Neutral'</code></td>
+                <td><code>'Primary'</code></td>
+                <td>Colour of the tab when not selected; the selected tab keeps the brand colour</td>
               </tr>
               <tr>
                 <td><code>leftIcon</code></td>

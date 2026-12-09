@@ -62,17 +62,17 @@
    ============================================================================ */
 
 .vbutton--default {
-  background-color: var(--primary-default, #063b9e);
-  color: var(--text-negative, #ffffff);
+  background-color: var(--button-tone, var(--primary-default, #063b9e));
+  color: var(--button-on-tone, var(--text-negative, #ffffff));
 }
 
 .vbutton--default:not(:disabled):hover {
-  background-color: var(--primary-hover, #255fcc);
+  background-color: var(--button-tone-hover, var(--primary-hover, #255fcc));
   cursor: pointer;
 }
 
 .vbutton--default:not(:disabled):active {
-  background-color: var(--primary-active, #002d80);
+  background-color: var(--button-tone-active, var(--primary-active, #002d80));
 }
 
 .vbutton--default:disabled {
@@ -87,19 +87,19 @@
 
 .vbutton--outlined {
   background-color: transparent;
-  border: 1px solid var(--primary-default, #063b9e);
-  color: var(--primary-default, #063b9e);
+  border: 1px solid var(--button-tone-border, var(--primary-default, #063b9e));
+  color: var(--button-tone, var(--primary-default, #063b9e));
 }
 
 .vbutton--outlined:not(:disabled):hover {
-  background-color: var(--primary-t-hover, rgba(0, 45, 128, 0.1));
-  border-color: var(--primary-default, #063b9e);
+  background-color: var(--button-tone-t-hover, var(--primary-t-hover, rgba(0, 45, 128, 0.1)));
+  border-color: var(--button-tone-border, var(--primary-default, #063b9e));
   cursor: pointer;
 }
 
 .vbutton--outlined:not(:disabled):active {
-  background-color: var(--primary-t-active, rgba(0, 45, 128, 0.2));
-  border-color: var(--primary-default, #063b9e);
+  background-color: var(--button-tone-t-active, var(--primary-t-active, rgba(0, 45, 128, 0.2)));
+  border-color: var(--button-tone-border, var(--primary-default, #063b9e));
 }
 
 .vbutton--outlined:disabled {
@@ -115,22 +115,134 @@
 .vbutton--ghost {
   background-color: transparent;
   border: none;
-  color: var(--primary-default, #063b9e);
+  color: var(--button-tone, var(--primary-default, #063b9e));
 }
 
 .vbutton--ghost:not(:disabled):hover {
-  background-color: var(--primary-t-hover, rgba(0, 45, 128, 0.1));
+  background-color: var(--button-tone-t-hover, var(--primary-t-hover, rgba(0, 45, 128, 0.1)));
   cursor: pointer;
 }
 
 .vbutton--ghost:not(:disabled):active {
-  background-color: var(--primary-t-active, rgba(0, 45, 128, 0.2));
+  background-color: var(--button-tone-t-active, var(--primary-t-active, rgba(0, 45, 128, 0.2)));
 }
 
 .vbutton--ghost:disabled {
   opacity: 0.3;
   cursor: default;
   pointer-events: none;
+}
+
+/* ============================================================================
+   VARIANT: TINTED (outlined, on a light wash of its colour)
+   ============================================================================ */
+
+.vbutton--tinted {
+  background-color: var(--button-tone-t-hover, var(--primary-t-hover, rgba(0, 45, 128, 0.1)));
+  border: 1px solid var(--button-tone-border, var(--primary-default, #063b9e));
+  color: var(--button-tone, var(--primary-default, #063b9e));
+}
+
+.vbutton--tinted:not(:disabled):hover {
+  background-color: var(--button-tone-t-active, var(--primary-t-active, rgba(0, 45, 128, 0.2)));
+  cursor: pointer;
+}
+
+.vbutton--tinted:not(:disabled):active {
+  background-color: var(--button-tone-t-press, color-mix(in srgb, var(--primary-default, #063b9e) 30%, transparent));
+}
+
+.vbutton--tinted:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   VARIANT: SOFT (light wash of its colour, no border)
+   ============================================================================ */
+
+.vbutton--soft {
+  background-color: var(--button-tone-t-hover, var(--primary-t-hover, rgba(0, 45, 128, 0.1)));
+  border: none;
+  color: var(--button-tone, var(--primary-default, #063b9e));
+}
+
+.vbutton--soft:not(:disabled):hover {
+  background-color: var(--button-tone-t-active, var(--primary-t-active, rgba(0, 45, 128, 0.2)));
+  cursor: pointer;
+}
+
+.vbutton--soft:not(:disabled):active {
+  background-color: var(--button-tone-t-press, color-mix(in srgb, var(--primary-default, #063b9e) 30%, transparent));
+}
+
+.vbutton--soft:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   TONES
+   Primary is the default and sets nothing: the variants fall back to the
+   --primary-* tokens. Every other tone fills the same slots from its family.
+   ============================================================================ */
+
+.vbutton--tone-neutral {
+  --button-tone: var(--text-main, #14171d);
+  --button-tone-hover: var(--text-secondary, #505d74);
+  --button-tone-active: var(--text-main, #14171d);
+  --button-tone-border: var(--border-default, #919cb0);
+  --button-on-tone: var(--text-negative, #ffffff);
+  --button-tone-t-hover: color-mix(in srgb, var(--text-main, #14171d) 10%, transparent);
+  --button-tone-t-active: color-mix(in srgb, var(--text-main, #14171d) 20%, transparent);
+  --button-tone-t-press: color-mix(in srgb, var(--text-main, #14171d) 30%, transparent);
+}
+
+.vbutton--tone-error {
+  --button-tone: var(--feedback-error-default, #e4002b);
+  --button-tone-hover: var(--feedback-error-hover, #f23346);
+  --button-tone-active: var(--feedback-error-active, #bb0023);
+  --button-tone-border: var(--feedback-error-default, #e4002b);
+  --button-on-tone: var(--text-negative, #ffffff);
+  --button-tone-t-hover: color-mix(in srgb, var(--feedback-error-default, #e4002b) 10%, transparent);
+  --button-tone-t-active: color-mix(in srgb, var(--feedback-error-default, #e4002b) 20%, transparent);
+  --button-tone-t-press: color-mix(in srgb, var(--feedback-error-default, #e4002b) 30%, transparent);
+}
+
+.vbutton--tone-warning {
+  --button-tone: var(--feedback-warning-default, #ffc929);
+  --button-tone-hover: var(--feedback-warning-hover, #ffd557);
+  --button-tone-active: var(--feedback-warning-active, #ddab17);
+  --button-tone-border: var(--feedback-warning-default, #ffc929);
+  /* Yellow is too light for white text: solid warning buttons use the dark text colour. */
+  --button-on-tone: var(--feedback-warning-text, #554000);
+  --button-tone-t-hover: color-mix(in srgb, var(--feedback-warning-default, #ffc929) 10%, transparent);
+  --button-tone-t-active: color-mix(in srgb, var(--feedback-warning-default, #ffc929) 20%, transparent);
+  --button-tone-t-press: color-mix(in srgb, var(--feedback-warning-default, #ffc929) 30%, transparent);
+}
+
+.vbutton--tone-validated {
+  --button-tone: var(--feedback-success-default, #08875b);
+  --button-tone-hover: var(--feedback-success-hover, #18a272);
+  --button-tone-active: var(--feedback-success-active, #036e4a);
+  --button-tone-border: var(--feedback-success-default, #08875b);
+  --button-on-tone: var(--text-negative, #ffffff);
+  --button-tone-t-hover: color-mix(in srgb, var(--feedback-success-default, #08875b) 10%, transparent);
+  --button-tone-t-active: color-mix(in srgb, var(--feedback-success-default, #08875b) 20%, transparent);
+  --button-tone-t-press: color-mix(in srgb, var(--feedback-success-default, #08875b) 30%, transparent);
+}
+
+.vbutton--tone-info {
+  --button-tone: var(--feedback-info-default, #505d74);
+  --button-tone-hover: var(--feedback-info-hover, #63728a);
+  --button-tone-active: var(--feedback-info-active, #3c4657);
+  --button-tone-border: var(--feedback-info-default, #505d74);
+  --button-on-tone: var(--text-negative, #ffffff);
+  --button-tone-t-hover: color-mix(in srgb, var(--feedback-info-default, #505d74) 10%, transparent);
+  --button-tone-t-active: color-mix(in srgb, var(--feedback-info-default, #505d74) 20%, transparent);
+  --button-tone-t-press: color-mix(in srgb, var(--feedback-info-default, #505d74) 30%, transparent);
 }
 
 /* ============================================================================
