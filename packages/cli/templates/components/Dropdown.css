@@ -209,3 +209,30 @@
   margin: 4px 0;
   background-color: var(--border-moderate, #ced5dd);
 }
+
+/* ============================================================================
+   FIELD (a trigger shaped like Select)
+   ============================================================================ */
+
+.dropdown-field__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.dropdown-field__trailing {
+  flex-shrink: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary, #63728a);
+  font-size: 12px;
+}
+
+.dropdown-field .select-icon--chevron {
+  margin-left: 0;
+}

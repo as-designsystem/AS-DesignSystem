@@ -1795,7 +1795,7 @@ export const components: RegistryItem[] = [
         type: 'style',
       },
     ],
-    dependencies: ['icon', 'checkbox'],
+    dependencies: ['icon', 'checkbox', 'select'],
     externalDependencies: {
       '@radix-ui/react-popover': '^1.1.4',
     },

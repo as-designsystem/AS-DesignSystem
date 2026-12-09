@@ -67,6 +67,7 @@ export {
 export {
   Dropdown,
   DropdownTrigger,
+  DropdownField,
   DropdownContent,
   DropdownSearch,
   DropdownList,
@@ -77,6 +78,7 @@ export {
   type DropdownProps,
   type DropdownSize,
   type DropdownTriggerProps,
+  type DropdownFieldProps,
   type DropdownContentProps,
   type DropdownSearchProps,
   type DropdownListProps,

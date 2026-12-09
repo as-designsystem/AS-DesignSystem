@@ -2,7 +2,9 @@
 import React, { createContext, useContext, useRef } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import { Icon } from './Icon';
+import { FieldLabel } from './FieldLabel';
 import './Checkbox.css';
+import './Select.css';
 import './Dropdown.css';
 
 /**
@@ -60,6 +62,91 @@ export function DropdownTrigger({ children, asChild = true, className = '' }: Dr
     </Popover.Trigger>
   );
 }
+
+/* ============================================================================
+   DropdownField (a trigger that looks like a field)
+   ============================================================================ */
+
+export interface DropdownFieldProps {
+  /** Label above the field; also names the control */
+  label: string;
+  /**
+   * Show the label above the field
+   * @default true
+   */
+  showLabel?: boolean;
+  /** What the field shows; the placeholder when empty */
+  value?: React.ReactNode;
+  /** @default 'Select' */
+  placeholder?: string;
+  /** Greyed text on the right of the value, e.g. a domain's manager */
+  trailing?: React.ReactNode;
+  /**
+   * Height of the field: 24, 32, 40 or 48px
+   * @default 'M'
+   */
+  size?: 'XS' | 'S' | 'M' | 'L';
+  /**
+   * Look of the field, as on Select
+   * @default 'Default'
+   */
+  variant?: 'Default' | 'Outlined';
+  disabled?: boolean;
+  className?: string;
+}
+
+/**
+ * Opens the Dropdown from a field shaped like Select: use it in place of DropdownTrigger.
+ */
+export const DropdownField = React.forwardRef<HTMLButtonElement, DropdownFieldProps>(function DropdownField(
+  {
+    label,
+    showLabel = true,
+    value,
+    placeholder = 'Select',
+    trailing,
+    size = 'M',
+    variant = 'Default',
+    disabled = false,
+    className = '',
+  },
+  ref,
+) {
+  const empty = value === undefined || value === null || value === '';
+  const iconSize = size === 'XS' ? 16 : size === 'L' ? 24 : 20;
+  const triggerClasses = [
+    'select-trigger',
+    `select-trigger--${size.toLowerCase()}`,
+    variant === 'Outlined' && 'select-trigger--outlined',
+    'dropdown-field',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <div className={`select-container ${className}`}>
+      <FieldLabel classPrefix="select" label={label} showLabel={showLabel} disabled={disabled} />
+      <Popover.Trigger asChild>
+        <button
+          ref={ref}
+          type="button"
+          className={triggerClasses}
+          aria-label={showLabel ? undefined : label}
+          aria-haspopup="listbox"
+          disabled={disabled}
+          data-disabled={disabled ? '' : undefined}
+          data-placeholder={empty ? '' : undefined}
+        >
+          <span className="dropdown-field__value">{empty ? placeholder : value}</span>
+          {!empty && trailing !== undefined && <span className="dropdown-field__trailing">{trailing}</span>}
+          <span className="select-icon select-icon--chevron">
+            <Icon name="keyboard_arrow_down" size={iconSize} />
+          </span>
+        </button>
+      </Popover.Trigger>
+    </div>
+  );
+});
 
 /* ============================================================================
    DropdownContent (the panel)

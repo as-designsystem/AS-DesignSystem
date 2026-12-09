@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Dropdown,
   DropdownTrigger,
+  DropdownField,
   DropdownContent,
   DropdownSearch,
   DropdownList,
@@ -14,6 +15,7 @@ import {
 } from '@as-designsystem/core';
 import '@as-designsystem/core/Dropdown.css';
 import '@as-designsystem/core/Checkbox.css';
+import '@as-designsystem/core/Select.css';
 import '@as-designsystem/core/Icon.css';
 import '@as-designsystem/core/Tab.css';
 import '@as-designsystem/core/Button.css';
@@ -50,16 +52,21 @@ const [query, setQuery] = useState('');
 const visible = domains.filter((d) => d.name.toLowerCase().includes(query.toLowerCase()));
 
 <Dropdown open={open} onOpenChange={setOpen}>
-  <DropdownTrigger>
-    <Button label={value ?? 'Select a domain'} rightIcon="keyboard_arrow_down" size="S" variant="Outlined" />
-  </DropdownTrigger>
-  <DropdownContent size="S" width={280}>
+  <DropdownField
+    label="Domain"
+    placeholder="Select a domain"
+    value={value}
+    trailing={domains.find((d) => d.name === value)?.manager}
+    size="S"
+    variant="Outlined"
+  />
+  <DropdownContent size="S">
     <DropdownSearch value={query} onChange={setQuery} placeholder="Search a domain" />
     <DropdownList ariaLabel="Domain">
       {visible.map((d) => (
         <DropdownItem
           key={d.name}
-          description={d.manager}
+          trailing={d.manager}
           selected={d.name === value}
           onSelect={() => { setValue(d.name); setOpen(false); }}
         >
@@ -159,7 +166,7 @@ export default function DropdownPage() {
         className="label-regular-m"
         style={{ marginTop: '12px', marginBottom: '24px', color: 'var(--text-secondary, var(--cool-grey-70, #63728a))' }}
       >
-        A dropdown panel you compose yourself. Any element opens it (a button, a chip, a field). Inside, put an
+        A dropdown panel you compose yourself. Any element opens it (a button, a chip, or DropdownField, a trigger shaped like Select). Inside, put an
         optional search field and rows that can carry a checkbox, an icon, a second line and a free slot on the
         right. Use it for the lists Select and MultiSelect do not fit.
       </p>
@@ -177,21 +184,27 @@ export default function DropdownPage() {
         <>
           <section className="component-section">
             <div className="section-header">
-              <h2 className="heading-6" style={headingStyle}>Single choice with search and a second line</h2>
+              <h2 className="heading-6" style={headingStyle}>Field with search and a right slot</h2>
               <Button label="Code" leftIcon="code" size="S" variant="Outlined" onClick={() => setOpenModal('select')} />
             </div>
             <div className="example-container">
+              <div style={{ maxWidth: '360px' }}>
               <Dropdown open={domainOpen} onOpenChange={setDomainOpen}>
-                <DropdownTrigger>
-                  <Button label={domain ?? 'Select a domain'} rightIcon="keyboard_arrow_down" size="S" variant="Outlined" />
-                </DropdownTrigger>
-                <DropdownContent size="S" width={280}>
+                <DropdownField
+                  label="Domain"
+                  placeholder="Select a domain"
+                  value={domain ?? undefined}
+                  trailing={DOMAINS.find((d) => d.name === domain)?.manager}
+                  size="S"
+                  variant="Outlined"
+                />
+                <DropdownContent size="S">
                   <DropdownSearch value={domainQuery} onChange={setDomainQuery} placeholder="Search a domain" />
                   <DropdownList ariaLabel="Domain">
                     {visibleDomains.map((d) => (
                       <DropdownItem
                         key={d.name}
-                        description={d.manager}
+                        trailing={d.manager}
                         selected={d.name === domain}
                         onSelect={() => {
                           setDomain(d.name);
@@ -204,6 +217,7 @@ export default function DropdownPage() {
                   </DropdownList>
                 </DropdownContent>
               </Dropdown>
+              </div>
             </div>
           </section>
 
@@ -279,6 +293,19 @@ export default function DropdownPage() {
         <section className="component-section">
           <h2 className="heading-6" style={headingStyle}>Components</h2>
           {[
+            {
+              name: 'DropdownField',
+              rows: [
+                ['label', 'string', '-', 'Label above the field; also names the control'],
+                ['showLabel', 'boolean', 'true', 'Show the label above the field'],
+                ['value', 'ReactNode', '-', 'What the field shows; the placeholder when empty'],
+                ['placeholder', 'string', "'Select'", 'Shown while nothing is picked'],
+                ['trailing', 'ReactNode', '-', 'Greyed text on the right of the value'],
+                ['size', "'XS' | 'S' | 'M' | 'L'", "'M'", 'Height: 24, 32, 40 or 48px'],
+                ['variant', "'Default' | 'Outlined'", "'Default'", 'Look of the field, as on Select'],
+                ['disabled', 'boolean', 'false', 'Greys the field out'],
+              ],
+            },
             {
               name: 'DropdownContent',
               rows: [
