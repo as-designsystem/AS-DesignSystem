@@ -4,7 +4,9 @@ import './Button.css';
 
 export type ButtonSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type ButtonState = 'Default' | 'Hover' | 'Active' | 'Disabled';
-export type ButtonVariant = 'Default' | 'Outlined' | 'Ghost';
+export type ButtonVariant = 'Default' | 'Outlined' | 'Ghost' | 'Tinted';
+/** Colour family. Primary is the brand colour; the feedback tones reuse the Alert families. */
+export type ButtonTone = 'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -26,6 +28,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
    * @default 'Default'
    */
   variant?: ButtonVariant;
+  tone?: ButtonTone;
   /**
    * Nom de l'icône à afficher à gauche
    */
@@ -60,6 +63,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({
   size = 'M',
   state = 'Default',
   variant = 'Default',
+  tone = 'Primary',
   leftIcon,
   rightIcon,
   leftIconComponent,
@@ -99,6 +103,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({
     `button--${size.toLowerCase()}`,
     `button--${state.toLowerCase()}`,
     `button--${variant.toLowerCase()}`,
+    tone !== 'Primary' ? `button--tone-${tone.toLowerCase()}` : '',
     typographyClass,
     className,
   ]
@@ -107,6 +112,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({
   
   // Couleur des icônes selon la variante et l'état
   const getIconColor = () => {
+    // Any tone other than Primary: icons follow the button's text colour.
+    if (tone !== 'Primary') return 'currentColor';
     if (variant === 'Default') {
       // Variante Default : icônes blanches
       return 'var(--text-negative, #ffffff)';
@@ -126,6 +133,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({
       data-size={size}
       data-state={state}
       data-variant={variant}
+      data-tone={tone}
       {...props}
     >
       {leftIcon && (
