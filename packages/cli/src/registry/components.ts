@@ -1460,6 +1460,30 @@ export const components: RegistryItem[] = [
     ],
   },
   {
+    name: 'text-area',
+    type: 'component',
+    displayName: 'TextArea',
+    description: 'A field for several lines of text that can grow with it: Default, Outlined and Ghost looks, sizes and states',
+    files: [
+      {
+        path: 'templates/components/TextArea.tsx',
+        target: 'components/TextArea.tsx',
+        type: 'component',
+      },
+      {
+        path: 'templates/components/TextArea.css',
+        target: 'components/TextArea.css',
+        type: 'style',
+      },
+    ],
+    dependencies: ['text-input'],
+    cssImports: [
+      '@/design-system/tokens/typography.css',
+      '@/design-system/tokens/colors.css',
+      '@/design-system/tokens/radius.css',
+    ],
+  },
+  {
     name: 'text-input',
     type: 'component',
     displayName: 'TextInput',

@@ -19,6 +19,7 @@ import MultiSelectPage from './pages/MultiSelect';
 import Toggle from './pages/Toggle';
 import SliderPage from './pages/Slider';
 import TextInput from './pages/TextInput';
+import TextAreaPage from './pages/TextArea';
 import NumberInput from './pages/NumberInput';
 import TooltipPage from './pages/Tooltip';
 import PanelStudyNamePage from './pages/PanelStudyName';
@@ -103,6 +104,7 @@ function App() {
               <Route path="/components/toggle" element={<Toggle />} />
               <Route path="/components/slider" element={<SliderPage />} />
               <Route path="/components/text-input" element={<TextInput />} />
+              <Route path="/components/text-area" element={<TextAreaPage />} />
               <Route path="/components/number-input" element={<NumberInput />} />
               <Route path="/components/tooltip" element={<TooltipPage />} />
               <Route path="/components/panel-button" element={<PanelButtonPage />} />

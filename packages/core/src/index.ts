@@ -15,6 +15,7 @@ export { Checkbox, type CheckboxProps, type CheckboxSize, type CheckboxState, ty
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleState } from './components/Toggle';
 export { Slider, type SliderProps, type SliderSize } from './components/Slider';
 export { TextInput, type TextInputProps, type TextInputSize, type TextInputState } from './components/TextInput';
+export { TextArea, type TextAreaProps, type TextAreaSize, type TextAreaState, type TextAreaVariant } from './components/TextArea';
 export { NumberInput, type NumberInputProps, type NumberInputSize, type NumberInputState, type NumberInputVariant } from './components/NumberInput';
 export { FieldLabel, type FieldLabelProps, type FieldAction, type FieldLabelClassPrefix, type WithFieldLabel } from './components/FieldLabel';
 export {

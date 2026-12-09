@@ -27,6 +27,7 @@
     "./Toggle.css": "./dist/Toggle.css",
     "./Slider.css": "./dist/Slider.css",
     "./TextInput.css": "./dist/TextInput.css",
+    "./TextArea.css": "./dist/TextArea.css",
     "./NumberInput.css": "./dist/NumberInput.css",
     "./FieldLabel.css": "./dist/FieldLabel.css",
     "./Tooltip.css": "./dist/Tooltip.css",

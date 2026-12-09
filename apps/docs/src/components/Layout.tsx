@@ -133,6 +133,7 @@ const navSections: NavSectionData[] = [
       { label: 'Stepper', path: '/components/stepper' },
       { label: 'StepperGroup', path: '/composites/stepper-group' },
       { label: 'Tab', path: '/components/tab' },
+      { label: 'TextArea', path: '/components/text-area' },
       { label: 'TextInput', path: '/components/text-input' },
       { label: 'TimePicker', path: '/composites/time-picker' },
       { label: 'Toggle', path: '/components/toggle' },
