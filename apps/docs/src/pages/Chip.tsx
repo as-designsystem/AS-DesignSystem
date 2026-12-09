@@ -525,6 +525,22 @@ const toggleChip = (id: string) => {
               </div>
             </div>
           </section>
+          <section className="component-section">
+            <h2 className="heading-6" style={{ marginTop: '32px', marginBottom: '16px', color: 'var(--text-corporate, var(--sea-blue-90, #00205b))' }}>
+              Outlined Variant
+            </h2>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              <code>variant="Outlined"</code> draws the chip as a thin border on a transparent background; the border and text take the brand colour on hover.
+            </p>
+            <div className="example-container">
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <Chip label="Chart the delay trend" size="S" variant="Outlined" onClick={() => {}} />
+                <Chip label="Removable" size="S" type="Removable" variant="Outlined" onRemove={() => {}} />
+                <Chip label="Active" size="S" variant="Outlined" active />
+                <Chip label="Disabled" size="S" variant="Outlined" disabled />
+              </div>
+            </div>
+          </section>
         </>
       )}
 
@@ -617,6 +633,12 @@ const toggleChip = (id: string) => {
                   <td><code>'Default' | 'Soft'</code></td>
                   <td><code>'Default'</code></td>
                   <td>Look of the active chip: filled, or a light wash of the brand colour with a plain cross</td>
+                </tr>
+                <tr>
+                  <td><code>variant</code></td>
+                  <td><code>'Default' | 'Outlined'</code></td>
+                  <td><code>'Default'</code></td>
+                  <td>Look of the chip when not active: filled, or a thin border on a transparent background</td>
                 </tr>
                 <tr>
                   <td><code>className</code></td>

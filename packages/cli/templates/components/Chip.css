@@ -264,3 +264,28 @@
 .chip--active.chip--active-soft .chip__remove:not(:disabled):hover {
   background-color: var(--primary-t-active, rgba(0, 45, 128, 0.2));
 }
+
+/* ============================================================================
+   VARIANT: OUTLINED
+   A thin border on a transparent background while not active; the border and
+   text take the brand colour on hover.
+   ============================================================================ */
+
+.chip--outlined:not(.chip--active) {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-default, #919cb0);
+  color: var(--text-secondary, #63728a);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.chip--outlined.chip--selectable:not(.chip--disabled):not(.chip--active):hover,
+.chip--outlined.chip--removable:not(.chip--disabled):not(.chip--active):hover {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--primary-default, #063b9e);
+  color: var(--primary-default, #063b9e);
+}
+
+.chip--outlined:not(.chip--active) .chip__remove {
+  background-color: transparent;
+  color: inherit;
+}

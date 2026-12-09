@@ -8,6 +8,8 @@ export type ChipType = 'Selectable' | 'ReadOnly' | 'Removable';
 export type ChipTone = 'Primary' | 'Neutral';
 /** Look of the active chip: Default (filled with the brand colour) or Soft (a light wash of it, brand-coloured text, a plain cross). */
 export type ChipActiveVariant = 'Default' | 'Soft';
+/** Look of the chip when not active: Default (filled grey) or Outlined (a thin border on a transparent background). */
+export type ChipVariant = 'Default' | 'Outlined';
 
 export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick' | 'className'> {
   /**
@@ -62,6 +64,11 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
    */
   activeVariant?: ChipActiveVariant;
   /**
+   * Look of the chip when not active: filled, or a thin border on a transparent background
+   * @default 'Default'
+   */
+  variant?: ChipVariant;
+  /**
    * Additional CSS class
    */
   className?: string;
@@ -92,6 +99,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip({
   onRemove,
   tone = 'Primary',
   activeVariant = 'Default',
+  variant = 'Default',
   className = '',
   ...rest
 }, ref) {
@@ -133,6 +141,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip({
     disabled ? 'chip--disabled' : '',
     tone !== 'Primary' ? `chip--tone-${tone.toLowerCase()}` : '',
     activeVariant !== 'Default' ? `chip--active-${activeVariant.toLowerCase()}` : '',
+    variant === 'Outlined' ? 'chip--outlined' : '',
     typographyClass,
     className,
   ]
@@ -195,7 +204,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip({
           tabIndex={disabled ? -1 : 0}
           type="button"
         >
-          <Icon name="close" size={removeIconSize} color={isSoft ? 'currentColor' : 'var(--text-negative, #ffffff)'} />
+          <Icon name="close" size={removeIconSize} color={isSoft || (variant === 'Outlined' && !active) ? 'currentColor' : 'var(--text-negative, #ffffff)'} />
         </button>
       )}
     </div>
