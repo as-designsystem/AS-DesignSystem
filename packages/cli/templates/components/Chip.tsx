@@ -4,8 +4,12 @@ import './Chip.css';
 
 export type ChipSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type ChipType = 'Selectable' | 'ReadOnly' | 'Removable';
+/** Colour of the chip when not active: Primary (the brand colour) or Neutral (the main text colour). */
+export type ChipTone = 'Primary' | 'Neutral';
+/** Look of the active chip: Default (filled with the brand colour) or Soft (a light wash of it, brand-coloured text, a plain cross). */
+export type ChipActiveVariant = 'Default' | 'Soft';
 
-export interface ChipProps {
+export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick' | 'className'> {
   /**
    * Content displayed in the chip. Accepts a string or JSX for mixed content.
    */
@@ -48,6 +52,16 @@ export interface ChipProps {
    */
   onRemove?: (e: React.MouseEvent) => void;
   /**
+   * Colour of the chip when not active
+   * @default 'Primary'
+   */
+  tone?: ChipTone;
+  /**
+   * Look of the chip when active
+   * @default 'Default'
+   */
+  activeVariant?: ChipActiveVariant;
+  /**
    * Additional CSS class
    */
   className?: string;
@@ -76,7 +90,10 @@ export function Chip({
   icon,
   onClick,
   onRemove,
+  tone = 'Primary',
+  activeVariant = 'Default',
   className = '',
+  ...rest
 }: ChipProps) {
   const iconSizes: Record<ChipSize, number> = {
     XS: 12,
@@ -114,15 +131,18 @@ export function Chip({
     `chip--${type.toLowerCase()}`,
     active ? 'chip--active' : '',
     disabled ? 'chip--disabled' : '',
+    tone !== 'Primary' ? `chip--tone-${tone.toLowerCase()}` : '',
+    activeVariant !== 'Default' ? `chip--active-${activeVariant.toLowerCase()}` : '',
     typographyClass,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
+  const isSoft = activeVariant === 'Soft';
   const iconColor = active
-    ? 'var(--text-negative, #ffffff)'
-    : type === 'ReadOnly'
+    ? isSoft ? 'var(--primary-default, #063b9e)' : 'var(--text-negative, #ffffff)'
+    : type === 'ReadOnly' || tone === 'Neutral'
       ? 'var(--text-main, #14171d)'
       : 'var(--primary-default, #063b9e)';
 
@@ -149,6 +169,7 @@ export function Chip({
 
   return (
     <div
+      {...rest}
       className={chipClasses}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -172,7 +193,7 @@ export function Chip({
           tabIndex={disabled ? -1 : 0}
           type="button"
         >
-          <Icon name="close" size={removeIconSize} color="var(--text-negative, #ffffff)" />
+          <Icon name="close" size={removeIconSize} color={isSoft ? 'currentColor' : 'var(--text-negative, #ffffff)'} />
         </button>
       )}
     </div>

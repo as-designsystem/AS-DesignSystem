@@ -510,6 +510,21 @@ const toggleChip = (id: string) => {
               </div>
             </div>
           </section>
+          <section className="component-section">
+            <h2 className="heading-6" style={{ marginTop: '32px', marginBottom: '16px', color: 'var(--text-corporate, var(--sea-blue-90, #00205b))' }}>
+              Neutral tone and Soft active style
+            </h2>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              <code>tone="Neutral"</code> keeps the chip in the main text colour while not active. <code>activeVariant="Soft"</code> shows the active chip on a light wash of the brand colour, with a plain cross.
+            </p>
+            <div className="example-container">
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <Chip label="Product type" size="S" tone="Neutral" activeVariant="Soft" />
+                <Chip label={<>Domain manager <strong>Claire Dubois</strong></>} size="S" type="Removable" active tone="Neutral" activeVariant="Soft" onRemove={() => {}} />
+                <Chip label="Selected" size="S" active tone="Neutral" activeVariant="Soft" />
+              </div>
+            </div>
+          </section>
         </>
       )}
 
@@ -590,6 +605,18 @@ const toggleChip = (id: string) => {
                   <td><code>(e: MouseEvent) =&gt; void</code></td>
                   <td>-</td>
                   <td>Click handler for the remove button (Removable type)</td>
+                </tr>
+                <tr>
+                  <td><code>tone</code></td>
+                  <td><code>'Primary' | 'Neutral'</code></td>
+                  <td><code>'Primary'</code></td>
+                  <td>Colour of the chip when not active</td>
+                </tr>
+                <tr>
+                  <td><code>activeVariant</code></td>
+                  <td><code>'Default' | 'Soft'</code></td>
+                  <td><code>'Default'</code></td>
+                  <td>Look of the active chip: filled, or a light wash of the brand colour with a plain cross</td>
                 </tr>
                 <tr>
                   <td><code>className</code></td>

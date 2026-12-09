@@ -221,3 +221,46 @@
 .chip--active .chip__remove:not(:disabled):hover {
   background-color: rgba(255, 255, 255, 0.8);
 }
+
+/* ============================================================================
+   TONE: Neutral (main text colour while not active)
+   ============================================================================ */
+
+.chip--tone-neutral:not(.chip--active) {
+  color: var(--text-main, #14171d);
+}
+
+.chip--tone-neutral.chip--selectable:not(.chip--disabled):not(.chip--active):hover,
+.chip--tone-neutral.chip--removable:not(.chip--disabled):not(.chip--active):hover {
+  box-shadow: inset 0 0 0 1000px color-mix(in srgb, var(--text-main, #14171d) 10%, transparent);
+}
+
+.chip--tone-neutral:not(.chip--active) .chip__remove {
+  background-color: var(--text-main, #14171d);
+}
+
+/* ============================================================================
+   ACTIVE VARIANT: Soft (light wash of the brand colour, plain cross)
+   ============================================================================ */
+
+.chip--active.chip--active-soft {
+  background-color: var(--primary-t-hover, rgba(0, 45, 128, 0.1));
+  color: var(--primary-default, #063b9e);
+}
+
+.chip--active.chip--active-soft:not(.chip--disabled):hover {
+  background-color: var(--primary-t-active, rgba(0, 45, 128, 0.2));
+}
+
+.chip--active.chip--active-soft .chip__remove {
+  background-color: transparent;
+  color: inherit;
+}
+
+.chip--active.chip--active-soft .chip__remove .icon {
+  color: inherit !important;
+}
+
+.chip--active.chip--active-soft .chip__remove:not(:disabled):hover {
+  background-color: var(--primary-t-active, rgba(0, 45, 128, 0.2));
+}
