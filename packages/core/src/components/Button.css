@@ -154,7 +154,7 @@
 }
 
 .button--tinted:not(:disabled):active {
-  background-color: var(--button-tone-t-press, rgba(0, 45, 128, 0.3));
+  background-color: var(--button-tone-t-press, color-mix(in srgb, var(--primary-default, #063b9e) 30%, transparent));
 }
 
 .button--tinted:disabled {
