@@ -622,10 +622,10 @@ function Example() {
                   />
                 </div>
                 <div className="button-group-example-row">
-                  <span className="example-label">Primary, Soft:</span>
+                  <span className="example-label">Primary, Tinted:</span>
                   <ButtonGroup
                     tone="Primary"
-                    selectedVariant="Soft"
+                    selectedVariant="Tinted"
                     options={[
                       { value: 'viewer', label: 'Viewer' },
                       { value: 'editor', label: 'Editor' },
