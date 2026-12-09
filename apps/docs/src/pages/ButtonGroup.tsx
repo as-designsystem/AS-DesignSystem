@@ -29,6 +29,7 @@ export default function ButtonGroupPage() {
   const [tooltipValue, setTooltipValue] = useState('list');
   const [tooltipIconValue, setTooltipIconValue] = useState('tile_large');
   const [outlinedValue, setOutlinedValue] = useState('all');
+  const [toneValue, setToneValue] = useState('viewer');
   const [outlinedIconValue, setOutlinedIconValue] = useState('tile_large');
 
   const horizontalCode = `import { useState } from 'react';
@@ -568,6 +569,76 @@ function Example() {
             </div>
           </section>
 
+          {/* Tones */}
+          <section className="component-section">
+            <h2 className="heading-6" style={{ marginTop: '32px', marginBottom: '16px', color: 'var(--text-corporate, var(--sea-blue-90, #00205b))' }}>
+              Tones and selected style
+            </h2>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              <code>tone</code> sets the colour family of the buttons, as on Button. <code>selectedVariant</code> sets the look of the selected button: filled, Tinted or Soft.
+            </p>
+            <div className="example-container">
+              <div className="button-group-examples">
+                <div className="button-group-example-row">
+                  <span className="example-label">Neutral, Soft:</span>
+                  <ButtonGroup
+                    tone="Neutral"
+                    selectedVariant="Soft"
+                    options={[
+                      { value: 'viewer', label: 'Viewer' },
+                      { value: 'editor', label: 'Editor' },
+                    ]}
+                    value={toneValue}
+                    onChange={setToneValue}
+                    size="S"
+                  />
+                </div>
+                <div className="button-group-example-row">
+                  <span className="example-label">Neutral, Default:</span>
+                  <ButtonGroup
+                    tone="Neutral"
+                    selectedVariant="Default"
+                    options={[
+                      { value: 'viewer', label: 'Viewer' },
+                      { value: 'editor', label: 'Editor' },
+                    ]}
+                    value={toneValue}
+                    onChange={setToneValue}
+                    size="S"
+                  />
+                </div>
+                <div className="button-group-example-row">
+                  <span className="example-label">Primary, Soft:</span>
+                  <ButtonGroup
+                    tone="Primary"
+                    selectedVariant="Soft"
+                    options={[
+                      { value: 'viewer', label: 'Viewer' },
+                      { value: 'editor', label: 'Editor' },
+                    ]}
+                    value={toneValue}
+                    onChange={setToneValue}
+                    size="S"
+                  />
+                </div>
+                <div className="button-group-example-row">
+                  <span className="example-label">Primary, Tinted:</span>
+                  <ButtonGroup
+                    tone="Primary"
+                    selectedVariant="Tinted"
+                    options={[
+                      { value: 'viewer', label: 'Viewer' },
+                      { value: 'editor', label: 'Editor' },
+                    ]}
+                    value={toneValue}
+                    onChange={setToneValue}
+                    size="S"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* With Tooltips */}
           <section className="component-section">
             <div className="section-header">
@@ -714,6 +785,18 @@ function Example() {
                   <td><code>'Default' | 'Outlined'</code></td>
                   <td><code>'Default'</code></td>
                   <td>Visual variant. Outlined joins buttons with no container background</td>
+                </tr>
+                <tr>
+                  <td><code>tone</code></td>
+                  <td><code>'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info'</code></td>
+                  <td><code>'Primary'</code></td>
+                  <td>Colour family of the buttons, as on Button</td>
+                </tr>
+                <tr>
+                  <td><code>selectedVariant</code></td>
+                  <td><code>'Default' | 'Tinted' | 'Soft'</code></td>
+                  <td><code>'Default'</code></td>
+                  <td>Look of the selected button</td>
                 </tr>
                 <tr>
                   <td><code>size</code></td>

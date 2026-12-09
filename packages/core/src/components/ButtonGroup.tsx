@@ -1,6 +1,6 @@
 import React from 'react';
 import './ButtonGroup.css';
-import { Button, type ButtonSize } from './Button';
+import { Button, type ButtonSize, type ButtonTone } from './Button';
 import { IconButton } from './IconButton';
 import type { IconName } from './Icon';
 import { SimpleTooltip } from './Tooltip';
@@ -8,6 +8,8 @@ import { SimpleTooltip } from './Tooltip';
 export type ButtonGroupLayout = 'horizontal' | 'vertical';
 export type ButtonGroupSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type ButtonGroupVariant = 'Default' | 'Outlined';
+export type ButtonGroupTone = ButtonTone;
+export type ButtonGroupSelectedVariant = 'Default' | 'Tinted' | 'Soft';
 
 // Map ButtonGroup size to internal Button size (one level smaller)
 // Used only for Default variant to ensure ButtonGroup height matches Button height of the same size.
@@ -74,6 +76,17 @@ export interface ButtonGroupProps {
    */
   variant?: ButtonGroupVariant;
   /**
+   * Colour family of the buttons, as on Button
+   * @default 'Primary'
+   */
+  tone?: ButtonGroupTone;
+  /**
+   * Look of the selected button: filled (Default), or a light wash of its colour
+   * with (Tinted) or without (Soft) a border
+   * @default 'Default'
+   */
+  selectedVariant?: ButtonGroupSelectedVariant;
+  /**
    * Additional CSS class
    */
   className?: string;
@@ -113,6 +126,8 @@ export function ButtonGroup({
   layout = 'horizontal',
   size = 'M',
   variant = 'Default',
+  tone = 'Primary',
+  selectedVariant = 'Default',
   className = '',
   disabled = false,
 }: ButtonGroupProps) {
@@ -140,10 +155,10 @@ export function ButtonGroup({
         const isDisabled = disabled || option.disabled;
         const hasIconOnly = option.iconName && !option.label;
 
-        // For Outlined variant: active = Default (filled), inactive = Outlined
-        // For Default variant: active = Default (filled), inactive = Ghost
+        // For Outlined variant: active = selectedVariant (filled by default), inactive = Outlined
+        // For Default variant: active = selectedVariant (filled by default), inactive = Ghost
         const buttonVariant = isActive
-          ? 'Default'
+          ? selectedVariant
           : isOutlined ? 'Outlined' : 'Ghost';
 
         // Position classes for Outlined variant (border-radius control)
@@ -164,6 +179,7 @@ export function ButtonGroup({
               icon={option.iconName as string}
               size={buttonSize}
               variant={buttonVariant}
+              tone={tone}
               disabled={isDisabled}
               onClick={() => !isDisabled && onChange(option.value)}
               aria-pressed={isActive}
@@ -178,6 +194,7 @@ export function ButtonGroup({
               leftIcon={option.iconName}
               size={buttonSize}
               variant={buttonVariant}
+              tone={tone}
               disabled={isDisabled}
               onClick={() => !isDisabled && onChange(option.value)}
               aria-pressed={isActive}
