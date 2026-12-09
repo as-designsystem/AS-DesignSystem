@@ -252,58 +252,6 @@ import '@as-designsystem/core/Combobox.css';
             </div>
           </section>
 
-          {/* Outlined Variant */}
-          <section className="component-section">
-            <div className="section-header">
-              <h2
-                className="heading-6"
-                style={{
-                  marginTop: '32px',
-                  marginBottom: '16px',
-                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
-                }}
-              >
-                Outlined Variant
-              </h2>
-            </div>
-            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
-              A thin border all around, on the main background. The border takes the primary colour while open.
-            </p>
-            <div className="example-container">
-              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', rowGap: '28px', maxWidth: '360px' }}>
-                <Combobox label="Default" placeholder="Select a domain" options={domainOptions} variant="Outlined" />
-                <Combobox label="Error" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Error" legend="This field is required" showLegend />
-                <Combobox label="Valid" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Valid" legend="Input validated" showLegend />
-                <Combobox label="Disabled" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Disabled" />
-                <Combobox label="Read-only" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Read-only" value="crew-planning" />
-              </div>
-            </div>
-          </section>
-
-          {/* Options with a description */}
-          <section className="component-section">
-            <div className="section-header">
-              <h2
-                className="heading-6"
-                style={{
-                  marginTop: '32px',
-                  marginBottom: '16px',
-                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
-                }}
-              >
-                Options with a description
-              </h2>
-            </div>
-            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
-              An option can carry a second line, smaller and greyed, under its label.
-            </p>
-            <div className="example-container">
-              <div style={{ maxWidth: '360px' }}>
-                <Combobox label="Domain" placeholder="Select a domain" options={domainOptions} />
-              </div>
-            </div>
-          </section>
-
           {/* Sizes */}
           <section className="component-section">
             <div className="section-header">
@@ -486,6 +434,58 @@ import '@as-designsystem/core/Combobox.css';
                   value="fr"
                   labelPosition="left"
                 />
+              </div>
+            </div>
+          </section>
+
+          {/* Outlined Variant */}
+          <section className="component-section">
+            <div className="section-header">
+              <h2
+                className="heading-6"
+                style={{
+                  marginTop: '32px',
+                  marginBottom: '16px',
+                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
+                }}
+              >
+                Outlined Variant
+              </h2>
+            </div>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              A thin border all around, on the main background. The border takes the primary colour while open.
+            </p>
+            <div className="example-container">
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', rowGap: '28px', maxWidth: '360px' }}>
+                <Combobox label="Default" placeholder="Select a domain" options={domainOptions} variant="Outlined" />
+                <Combobox label="Error" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Error" legend="This field is required" showLegend />
+                <Combobox label="Valid" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Valid" legend="Input validated" showLegend />
+                <Combobox label="Disabled" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Disabled" />
+                <Combobox label="Read-only" placeholder="Select a domain" options={domainOptions} variant="Outlined" state="Read-only" value="crew-planning" />
+              </div>
+            </div>
+          </section>
+
+          {/* Options with a description */}
+          <section className="component-section">
+            <div className="section-header">
+              <h2
+                className="heading-6"
+                style={{
+                  marginTop: '32px',
+                  marginBottom: '16px',
+                  color: 'var(--text-corporate, var(--sea-blue-90, #00205b))',
+                }}
+              >
+                Options with a description
+              </h2>
+            </div>
+            <p className="label-regular-m" style={{ marginBottom: '16px', color: 'var(--text-secondary, var(--cool-grey-60, #63728a))' }}>
+              An option can carry a second line, smaller and greyed, under its label.
+            </p>
+            <div className="example-container">
+              <div style={{ maxWidth: '360px' }}>
+                <Combobox label="Domain" placeholder="Select a domain" options={domainOptions} />
               </div>
             </div>
           </section>
