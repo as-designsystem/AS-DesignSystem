@@ -580,6 +580,20 @@ function Example() {
             <div className="example-container">
               <div className="button-group-examples">
                 <div className="button-group-example-row">
+                  <span className="example-label">Bordered, Info:</span>
+                  <ButtonGroup
+                    variant="Bordered"
+                    tone="Info"
+                    options={[
+                      { value: 'viewer', label: 'Viewer' },
+                      { value: 'editor', label: 'Editor' },
+                    ]}
+                    value={toneValue}
+                    onChange={setToneValue}
+                    size="S"
+                  />
+                </div>
+                <div className="button-group-example-row">
                   <span className="example-label">Bordered, Neutral, Soft:</span>
                   <ButtonGroup
                     variant="Bordered"
