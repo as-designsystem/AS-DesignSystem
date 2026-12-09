@@ -377,7 +377,7 @@ export function DropdownItem({
       )}
       {icon && (
         <span className="dropdown-item__icon">
-          <Icon name={icon} size={16} />
+          <Icon name={icon} size={16} color="currentColor" />
         </span>
       )}
       <span className="dropdown-item__texts">
