@@ -21,7 +21,8 @@ export default function ButtonPage() {
 <Button label="Default" variant="Default" size="M" disabled />
 <Button label="Outlined" variant="Outlined" size="M" disabled />
 <Button label="Ghost" variant="Ghost" size="M" disabled />
-<Button label="Tinted" variant="Tinted" size="M" disabled />`;
+<Button label="Tinted" variant="Tinted" size="M" disabled />
+<Button label="Soft" variant="Soft" size="M" disabled />`;
 
   const tonesCode = `import { Button } from '@/design-system/components/Button';
 
@@ -111,10 +112,12 @@ export default function ButtonPage() {
             <Button label="Outlined" variant="Outlined" size="M" />
             <Button label="Ghost" variant="Ghost" size="M" />
             <Button label="Tinted" variant="Tinted" size="M" />
+            <Button label="Soft" variant="Soft" size="M" />
             <Button label="Default Disabled" variant="Default" size="M" disabled />
             <Button label="Outlined Disabled" variant="Outlined" size="M" disabled />
             <Button label="Ghost Disabled" variant="Ghost" size="M" disabled />
             <Button label="Tinted Disabled" variant="Tinted" size="M" disabled />
+            <Button label="Soft Disabled" variant="Soft" size="M" disabled />
           </div>
         </div>
       </section>
@@ -139,36 +142,42 @@ export default function ButtonPage() {
               <Button label="Primary Outlined" tone="Primary" variant="Outlined" size="M" />
               <Button label="Primary Ghost" tone="Primary" variant="Ghost" size="M" />
               <Button label="Primary Tinted" tone="Primary" variant="Tinted" size="M" />
+              <Button label="Primary Soft" tone="Primary" variant="Soft" size="M" />
             </div>
             <div className="button-examples">
               <Button label="Neutral Default" tone="Neutral" variant="Default" size="M" />
               <Button label="Neutral Outlined" tone="Neutral" variant="Outlined" size="M" />
               <Button label="Neutral Ghost" tone="Neutral" variant="Ghost" size="M" />
               <Button label="Neutral Tinted" tone="Neutral" variant="Tinted" size="M" />
+              <Button label="Neutral Soft" tone="Neutral" variant="Soft" size="M" />
             </div>
             <div className="button-examples">
               <Button label="Error Default" tone="Error" variant="Default" size="M" />
               <Button label="Error Outlined" tone="Error" variant="Outlined" size="M" />
               <Button label="Error Ghost" tone="Error" variant="Ghost" size="M" />
               <Button label="Error Tinted" tone="Error" variant="Tinted" size="M" />
+              <Button label="Error Soft" tone="Error" variant="Soft" size="M" />
             </div>
             <div className="button-examples">
               <Button label="Warning Default" tone="Warning" variant="Default" size="M" />
               <Button label="Warning Outlined" tone="Warning" variant="Outlined" size="M" />
               <Button label="Warning Ghost" tone="Warning" variant="Ghost" size="M" />
               <Button label="Warning Tinted" tone="Warning" variant="Tinted" size="M" />
+              <Button label="Warning Soft" tone="Warning" variant="Soft" size="M" />
             </div>
             <div className="button-examples">
               <Button label="Validated Default" tone="Validated" variant="Default" size="M" />
               <Button label="Validated Outlined" tone="Validated" variant="Outlined" size="M" />
               <Button label="Validated Ghost" tone="Validated" variant="Ghost" size="M" />
               <Button label="Validated Tinted" tone="Validated" variant="Tinted" size="M" />
+              <Button label="Validated Soft" tone="Validated" variant="Soft" size="M" />
             </div>
             <div className="button-examples">
               <Button label="Info Default" tone="Info" variant="Default" size="M" />
               <Button label="Info Outlined" tone="Info" variant="Outlined" size="M" />
               <Button label="Info Ghost" tone="Info" variant="Ghost" size="M" />
               <Button label="Info Tinted" tone="Info" variant="Tinted" size="M" />
+              <Button label="Info Soft" tone="Info" variant="Soft" size="M" />
             </div>
           </div>
         </div>
@@ -285,9 +294,9 @@ export default function ButtonPage() {
               </tr>
               <tr>
                 <td><code>variant</code></td>
-                <td><code>'Default' | 'Outlined' | 'Ghost' | 'Tinted'</code></td>
+                <td><code>'Default' | 'Outlined' | 'Ghost' | 'Tinted' | 'Soft'</code></td>
                 <td><code>'Default'</code></td>
-                <td>Button variant. Tinted is outlined on a light wash of its colour.</td>
+                <td>Button variant. Tinted is outlined on a light wash of its colour; Soft is the same wash without the border.</td>
               </tr>
               <tr>
                 <td><code>tone</code></td>

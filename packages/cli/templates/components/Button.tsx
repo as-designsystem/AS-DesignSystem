@@ -4,7 +4,7 @@ import './Button.css';
 
 export type ButtonSize = 'XS' | 'S' | 'M' | 'L' | 'XL';
 export type ButtonState = 'Default' | 'Hover' | 'Active' | 'Disabled';
-export type ButtonVariant = 'Default' | 'Outlined' | 'Ghost' | 'Tinted';
+export type ButtonVariant = 'Default' | 'Outlined' | 'Ghost' | 'Tinted' | 'Soft';
 /** Colour family. Primary is the brand colour; the feedback tones reuse the Alert families. */
 export type ButtonTone = 'Primary' | 'Neutral' | 'Error' | 'Warning' | 'Validated' | 'Info';
 
